@@ -118,7 +118,7 @@
   <!-- 헤더 네비게이션 -->
   <header class="fixed top-0 left-0 w-full h-[80px] bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md border-b border-[#FFB5B0]/20 dark:border-white/10 z-[1000] transition-colors duration-300">
     <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
-      <!-- 로고 전체를 감싸서 함께 둥실거리도록 적용 -->
+      <!-- 로고 전체 둥실 애니메이션 -->
       <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white animate-gentle">
         <span class="text-[#FF6B8B]">🐾</span> 
         <span data-i18n="logoTitle">옹이 포트폴리오</span>
@@ -131,9 +131,10 @@
           <a href="gallery.html" class="text-[0.9rem] md:text-[0.98rem] font-bold text-[#70757F] dark:text-[#A0A5B0] relative py-2 transition-colors hover:text-[#FF6B8B] dark:hover:text-white" data-i18n="navGallery">갤러리</a>
           <a href="contact.html" class="text-[0.9rem] md:text-[0.98rem] font-extrabold text-[#FF6B8B] relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-100 after:w-full after:h-[3px] after:bg-[#FF6B8B] after:rounded-[2px]" data-i18n="navContact">연락처</a>
         </nav>
+        <!-- 한글 정중앙 마법 오프셋 pt-[1px] -->
         <div class="flex items-center gap-2 border-l border-[#FFB5B0]/30 pl-4">
-          <button id="langToggle" class="px-2 py-1 text-xs font-bold rounded-lg bg-[#FFF2F3] dark:bg-[#2D2D2D] text-[#FF6B8B] border border-[#FFB5B0]/30 hover:scale-105 transition-all">EN</button>
-          <button id="themeToggle" class="p-2 rounded-xl bg-[#FFF2F3] dark:bg-[#2D2D2D] hover:scale-105 transition-all text-[#FF6B8B] focus:outline-none">
+          <button id="langToggle" class="w-10 h-7 flex items-center justify-center text-xs font-bold rounded-lg bg-[#FFF2F3] dark:bg-[#2D2D2D] text-[#FF6B8B] border border-[#FFB5B0]/30 hover:scale-105 transition-all leading-none pt-[1px]">EN</button>
+          <button id="themeToggle" class="w-8 h-8 flex items-center justify-center rounded-xl bg-[#FFF2F3] dark:bg-[#2D2D2D] hover:scale-105 transition-all text-[#FF6B8B] focus:outline-none">
             <svg id="themeMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
             <svg id="themeSun" class="w-5 h-5 hidden dark:block text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
           </button>
@@ -146,61 +147,7 @@
     <section class="py-12 md:py-20">
       <div class="w-full max-w-[1100px] mx-auto px-6 flex flex-col gap-12">
         
-
-        <!-- 다크 보드 플레이그라운드 박스 -->
-        <div class="bg-[#1A1C1E] text-white rounded-[40px] px-6 py-16 md:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.18)] text-center max-w-[900px] mx-auto flex flex-col items-center gap-8 relative overflow-hidden">
-          
-          <div class="flex flex-col gap-3 reveal-item delay-2">
-            <h2 class="text-2.5xl md:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="stageTitle">
-              피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨
-            </h2>
-            <p class="text-white/60 text-sm md:text-base max-w-[550px] mx-auto leading-relaxed font-bold" data-i18n="stageDesc">
-              마우스나 터치로 고양이 <b>정수리 부근</b>을 정성껏 쓰다듬어 주면, 쫀득하게 탄성 복원하는 둥실둥실 힐링을 맛볼 수 있다냥!
-            </p>
-          </div>
-
-          <!-- 1단계 게이미피케이션: 옹이 모의고사 (락 상태) -->
-          <div id="quizContainer" class="w-full max-w-[500px] bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500 z-10 flex flex-col gap-4 reveal-item delay-3">
-            <h3 class="text-lg font-extrabold text-[#FFB5B0] flex items-center justify-center gap-1.5">
-              <span data-i18n="quizTitle">옹이 정수리 전용 통과 모의고사</span>
-            </h3>
-            <p class="text-xs text-white/50 font-bold" data-i18n="quizSubtitle">문제를 맞추어 옹이의 머리를 쓰다듬을 자격을 얻어보라냥!</p>
-            
-            <div id="quizContent" class="text-left bg-white/5 p-4 rounded-2xl flex flex-col gap-3">
-              <!-- JS에서 동적으로 문제 주입 -->
-            </div>
-            
-            <div id="quizFeedback" class="text-xs font-bold text-[#FF6B8B]"></div>
-          </div>
-
-          <!-- 2단계: 옹이 쓰다듬기 플레이그라운드 (퀴즈 합격 후 잠금 해제) -->
-          <div id="playgroundArea" class="hidden flex-col items-center gap-6 w-full transition-all duration-500">
-            <!-- 옹이 만화풍 말풍선 -->
-            <div id="bubbleText" class="bg-white/10 border border-white/15 px-6 py-4 rounded-[18px] text-sm md:text-base font-extrabold text-white max-w-[420px] shadow-md transition-all duration-300 min-h-[56px] flex items-center justify-center">
-              "합격 축하한다냥! 내 정수리를 쫀득하게 쓰다듬어 주라냥~"
-            </div>
-
-            <!-- 실물 스티커 - 둥실둥실 물리 작용 프레임 -->
-            <div id="catFrame" class="relative w-[240px] h-[340px] md:w-[270px] md:h-[380px] cursor-pointer select-none transition-transform duration-200 ease-out origin-bottom floating-active" onclick="petCat(event)">
-              <div id="swipeLight" class="absolute top-[20%] left-[30%] w-[130px] h-[130px] bg-gradient-to-tr from-white/30 to-transparent rounded-full pointer-events-none opacity-0 z-10"></div>
-              
-              <!-- 옹이 투명 누끼 실물 이미지 반영 -->
-              <img src="ChatGPT Image 2026년 7월 13일 오전 10_28_23.png" alt="완벽 누끼 옹이 실물" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.4)] pointer-events-none" onerror="fallbackImage(this, '😻', 'ChatGPT Image 2026년 7월 13일 오전 10_28_23.png 필요')">
-            </div>
-
-            <!-- 쓰다듬기 실행 버튼 -->
-            <button class="bg-[#FFB5B0] text-[#1A1C1E] font-extrabold px-8 py-4 rounded-full shadow-lg shadow-[#FFB5B0]/15 hover:bg-white hover:scale-[1.05] transition-all text-base md:text-lg flex items-center gap-2" onclick="petCat(event)">
-              🐾 <span data-i18n="btnPetMe">머리 부드럽게 쓰다듬기 (클릭!)</span>
-            </button>
-
-            <!-- 점수판 -->
-            <div class="text-white/70 text-sm md:text-base font-extrabold">
-              <span data-i18n="affinityText">옹이와의 친밀 지수:</span> <span id="scoreText" class="text-[#FFB5B0] font-extrabold text-2xl ml-1">0</span> <span data-i18n="pointsText">포인트</span>
-            </div>
-          </div>
-
-        </div>
-                <!-- [추가 요구사항] 옹이 보호자 연락처 상세 프로필 카드 (동적 로드 대응) -->
+        <!-- 옹이 보호자 연락처 상세 프로필 카드 -->
         <div class="w-full max-w-[900px] mx-auto bg-white dark:bg-[#1E1E1E] rounded-[40px] p-8 md:p-10 shadow-[0_20px_50px_rgba(255,181,176,0.1)] border-2 border-[#FFB5B0]/30 dark:border-white/5 reveal-item delay-1 flex flex-col md:flex-row items-center gap-8">
           <div class="w-24 h-24 md:w-32 md:h-32 rounded-full bg-[#FFF2F3] dark:bg-[#2A1E20] border-4 border-[#FF6B8B] flex items-center justify-center text-4xl shadow-md">
             🧑‍💻
@@ -224,6 +171,61 @@
             </div>
           </div>
         </div>
+
+        <!-- 다크 보드 플레이그라운드 박스 -->
+        <div class="bg-[#1A1C1E] text-white rounded-[40px] px-6 py-16 md:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.18)] text-center max-w-[900px] mx-auto flex flex-col items-center gap-8 relative overflow-hidden">
+          
+          <div class="flex flex-col gap-3 reveal-item delay-2">
+            <h2 class="text-2.5xl md:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="stageTitle">
+              피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨
+            </h2>
+            <p class="text-white/60 text-sm md:text-base max-w-[550px] mx-auto leading-relaxed font-bold" data-i18n="stageDesc">
+              마우스나 터치로 고양이 <b>정수리 부근</b>을 정성껏 쓰다듬어 주면, 쫀득하게 탄성 복원하는 둥실둥실 힐링을 맛볼 수 있다냥!
+            </p>
+          </div>
+
+          <!-- 1단계 게이미피케이션: 옹이 모의고사 (락 상태) -->
+          <div id="quizContainer" class="w-full max-w-[500px] bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500 z-10 flex flex-col gap-4 reveal-item delay-3">
+            <h3 class="text-lg font-extrabold text-[#FFB5B0] flex items-center justify-center gap-1.5">
+              🎓 <span data-i18n="quizTitle">옹이 정수리 전용 통과 모의고사</span>
+            </h3>
+            <p class="text-xs text-white/50 font-bold" data-i18n="quizSubtitle">문제를 맞추어 옹이의 머리를 쓰다듬을 자격을 얻어보라냥!</p>
+            
+            <div id="quizContent" class="text-left bg-white/5 p-4 rounded-2xl flex flex-col gap-3">
+              <!-- JS에서 동적으로 문제 주입 -->
+            </div>
+            
+            <div id="quizFeedback" class="text-xs font-bold text-[#FF6B8B]"></div>
+          </div>
+
+          <!-- 2단계: 옹이 쓰다듬기 플레이그라운드 -->
+          <div id="playgroundArea" class="hidden flex-col items-center gap-6 w-full transition-all duration-500">
+            <!-- 옹이 만화풍 말풍선 -->
+            <div id="bubbleText" class="bg-white/10 border border-white/15 px-6 py-4 rounded-[18px] text-sm md:text-base font-extrabold text-white max-w-[420px] shadow-md transition-all duration-300 min-h-[56px] flex items-center justify-center">
+              "합격 축하한다냥! 내 정수리를 쫀득하게 쓰다듬어 주라냥~"
+            </div>
+
+            <!-- 실물 스티커 -->
+            <div id="catFrame" class="relative w-[240px] h-[340px] md:w-[270px] md:h-[380px] cursor-pointer select-none transition-transform duration-200 ease-out origin-bottom floating-active" onclick="petCat(event)">
+              <div id="swipeLight" class="absolute top-[20%] left-[30%] w-[130px] h-[130px] bg-gradient-to-tr from-white/30 to-transparent rounded-full pointer-events-none opacity-0 z-10"></div>
+              
+              <!-- 옹이 투명 누끼 실물 이미지 반영 -->
+              <img src="ChatGPT Image 2026년 7월 13일 오전 10_28_23.png" alt="완벽 누끼 옹이 실물" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.4)] pointer-events-none" onerror="fallbackImage(this, '😻', 'ChatGPT Image 2026년 7월 13일 오전 10_28_23.png 필요')">
+            </div>
+
+            <!-- 쓰다듬기 실행 버튼 (한글 중앙 마법 오프셋 pt-[2px] 적용) -->
+            <button class="h-14 flex items-center justify-center bg-[#FFB5B0] text-[#1A1C1E] font-extrabold px-8 rounded-full shadow-lg shadow-[#FFB5B0]/15 hover:bg-white hover:scale-[1.05] transition-all text-base md:text-lg gap-2 leading-none pt-[2px]" onclick="petCat(event)">
+              🐾 <span data-i18n="btnPetMe">머리 부드럽게 쓰다듬기 (클릭!)</span>
+            </button>
+
+            <!-- 점수판 -->
+            <div class="text-white/70 text-sm md:text-base font-extrabold">
+              <span data-i18n="affinityText">옹이와의 친밀 지수:</span> <span id="scoreText" class="text-[#FFB5B0] font-extrabold text-2xl ml-1">0</span> <span data-i18n="pointsText">포인트</span>
+            </div>
+          </div>
+
+        </div>
+
       </div>
     </section>
   </main>
@@ -259,7 +261,7 @@
         navHome: "홈",
         navAbout: "소개",
         navGallery: "갤러리",
-        navContact: "쓰다듬기",
+        navContact: "연락처",
         stageTitle: "피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨",
         stageDesc: "마우스나 터치로 고양이 정수리 부근을 정성껏 쓰다듬어 주면, 쫀득하게 탄성 복원하는 둥실둥실 힐링을 맛볼 수 있다냥!",
         quizTitle: "🎓 옹이 정수리 전용 통과 모의고사",
@@ -267,12 +269,12 @@
         btnPetMe: "머리 부드럽게 쓰다듬기 (클릭!)",
         affinityText: "옹이와의 친밀 지수:",
         pointsText: "포인트",
-        ownerTitle: "🐾 옹이 집사 정보",
-        ownerSub: "옹이보다 서열 아래, 약 먹이고 밥 먹이고 모든 케어를 도맡아 옹이를 모시는 집사",
+        ownerTitle: "🐾 옹이의 동거인(보호자) 정보",
+        ownerSub: "옹이와 컴파일 라이프를 함께하는 보호자라냥! 언제든 편하게 연락 달라옹!",
         ownerName: "이름: 지원",
         ownerPhone: "연락처: 010-3333-3333",
-        ownerEmail: "이메일: wi1767@naver.com",
-        ownerInsta: "인스타: @nowwizzz"
+        ownerEmail: "이메일: ongi_love@ssafy.com",
+        ownerInsta: "인스타: @ong_i_tuxedo"
       },
       en: {
         logoTitle: "Ong-i Portfolio 🐾",
@@ -291,8 +293,8 @@
         ownerSub: "Meet the human butler supporting Ong-i's compile life! Feel free to talk!",
         ownerName: "Name: Ji-won",
         ownerPhone: "Phone: +82 10-3333-3333",
-        ownerEmail: "Email: wi1767@naver.com",
-        ownerInsta: "Instagram: @nowwizzz"
+        ownerEmail: "Email: ongi_love@ssafy.com",
+        ownerInsta: "Instagram: @ong_i_tuxedo"
       }
     };
 
@@ -334,7 +336,7 @@
         <p class="text-sm font-extrabold text-white mb-2">${data.q}</p>
         <div class="flex flex-col gap-2">
           ${data.opts.map((opt, idx) => `
-            <button onclick="checkAnswer(${idx})" class="w-full text-left px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#FFB5B0]/20 font-bold text-xs md:text-sm transition-all text-white border border-white/5">
+            <button onclick="checkAnswer(${idx})" class="w-full text-left px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#FFB5B0]/20 font-bold text-xs md:text-sm transition-all text-white border border-white/5 leading-none pt-[12px] pb-[10px]">
               ${idx + 1}. ${opt}
             </button>
           `).join('')}
