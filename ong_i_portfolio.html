@@ -726,8 +726,20 @@
       .strengths-grid {
         grid-template-columns: 1fr;
       }
+      header {
+        height: 70px;
+      }
+      .logo {
+        font-size: 1.1rem;
+        gap: 6px;
+      }
       .nav-links {
-        display: none;
+        display: flex;
+        gap: 12px;
+      }
+      .nav-item {
+        font-size: 0.85rem;
+        padding: 4px 0;
       }
       .cta-inner-title {
         font-size: 1.85rem;
@@ -741,16 +753,17 @@
 </head>
 <body>
 
-  <!-- 상단 네비게이션 헤더 -->
+  <!-- 상단 네비게이션 헤더 (항상 고정) -->
   <header>
     <div class="container header-content">
-      <a href="#" class="logo">
+      <a href="#hero" class="logo">
         <span class="logo-paw">🐾</span> 옹이 포트폴리오
       </a>
       <nav class="nav-links">
+        <a href="#hero" class="nav-item">홈</a>
         <a href="#about" class="nav-item">소개</a>
-        <a href="#strengths" class="nav-item">핵심 가치</a>
-        <a href="#contact" class="nav-item">교감하기</a>
+        <a href="#gallery" class="nav-item">갤러리</a>
+        <a href="#contact" class="nav-item">연락처</a>
       </nav>
     </div>
   </header>
@@ -785,8 +798,8 @@
   </section>
 
   <!-- 소개 및 갤러리 섹션 -->
-  <section class="about-section" id="about">
-    <div class="container">
+  <section class="about-section">
+    <div class="container" id="gallery">
       <h2 class="section-title">옹이의 실물 자랑 <span>Gallery</span></h2>
       <p class="section-subtitle">한 장 한 장 귀여움 한도 초과인 옹이의 소중한 순간들 (이미지가 없을 땐 가이드가 보여요!)</p>
       
@@ -810,7 +823,7 @@
           </div>
         </div>
         
-        <div class="about-content">
+        <div class="about-content" id="about">
           <h3>"교감할 줄 아는 품격 있는 17세 묘르신"</h3>
           <p>
             저는 아무에게나 쉽게 마음을 열지 않지만, 한 번 내 사람이라고 생각하면 묵묵히 곁을 머물러주는 은근한 따스함을 가지고 태어났습니다. 
