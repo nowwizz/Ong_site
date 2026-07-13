@@ -17,11 +17,15 @@
       font-family: 'OngiFont', sans-serif !important;
       cursor: none;
     }
+    
+    /* 텍스트와 아이콘 전체가 기분 좋게 함께 둥실거리는 애니메이션 */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(1deg); }
+      50% { transform: translateY(-6px) rotate(0.8deg); }
     }
-    .animate-gentle { animation: gentleFloat 4s infinite ease-in-out; }
+    .animate-gentle {
+      animation: gentleFloat 4s infinite ease-in-out;
+    }
 
     /* 페이지 순차적 등장 페이드인 애니메이션 */
     @keyframes fadeInUpCascade {
@@ -57,6 +61,7 @@
       z-index: 9999;
     }
     .cursor-click { transform: translate(-50%, -50%) scale(1.6) !important; }
+    
     @keyframes floatingParticle {
       0% { transform: translateY(100vh) scale(0); opacity: 0; }
       50% { opacity: 0.5; }
@@ -83,8 +88,9 @@
   <!-- 상단 헤더 네비게이션 -->
   <header class="fixed top-0 left-0 w-full h-[80px] bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md border-b border-[#FFB5B0]/20 dark:border-white/10 z-[1000] transition-colors duration-300">
     <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
-      <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white">
-        <span class="text-[#FF6B8B] inline-block animate-gentle">🐾</span> 
+      <!-- 로고 전체를 감싸서 함께 둥실거리도록 적용 -->
+      <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white animate-gentle">
+        <span class="text-[#FF6B8B]">🐾</span> 
         <span data-i18n="logoTitle">옹이 포트폴리오</span>
       </a>
       
@@ -120,10 +126,7 @@
           </p>
         </div>
 
-        <!-- 폴라로이드 레이아웃 -->
         <div class="flex flex-wrap gap-10 justify-center items-center py-6">
-          
-          <!-- 폴라로이드 1 -->
           <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:-rotate-2 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10 reveal-item delay-2">
             <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">
               <img src="IMG_7943.jpeg" alt="볼살 쭈욱 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '😼', 'IMG_7943.jpeg 필요')">
@@ -131,7 +134,6 @@
             <p class="text-center mt-5 font-extrabold text-[#1A1C1E] dark:text-white text-base" data-i18n="img1Text">볼살 쭈욱 늘리기 대마왕 🐾</p>
           </div>
 
-          <!-- 폴라로이드 2 -->
           <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:rotate-2 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10 reveal-item delay-3">
             <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">
               <img src="IMG_7946.jpeg" alt="이불 속 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '🛏️', 'IMG_7946.jpeg 필요')">
@@ -139,14 +141,12 @@
             <p class="text-center mt-5 font-extrabold text-[#1A1C1E] dark:text-white text-base" data-i18n="img2Text">이불 밖은 위험하다옹 👀</p>
           </div>
 
-          <!-- 폴라로이드 3 -->
           <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:-rotate-1 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10 reveal-item delay-4">
             <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">
               <img src="IMG_9967.jpeg" alt="눈빛 발사 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '✨', 'IMG_9967.jpeg 필요')">
             </div>
             <p class="text-center mt-5 font-extrabold text-[#1A1C1E] dark:text-white text-base" data-i18n="img3Text">초롱초롱 촉촉 눈망울 🥺</p>
           </div>
-
         </div>
 
         <div class="text-center mt-16 reveal-item delay-5">
@@ -183,19 +183,18 @@
       img.parentElement.appendChild(div);
     }
 
-    // ----------------- [ 다국어 번역 사전 ] -----------------
     const i18n = {
       ko: {
         logoTitle: "옹이 포트폴리오 🐾",
         navHome: "홈",
         navAbout: "소개",
         navGallery: "갤러리",
-        navContact: "연락처",
+        navContact: "쓰다듬기",
         galleryMain: "실물 옹이의 눈부신 비주얼",
         gallerySub: "옹이의 자랑, 맑은 눈과 핑크 코 그리고 예쁜 대칭 무늬",
-        img1Text: "뭐해",
-        img2Text: "하지말라 했다 👀",
-        img3Text: "안 일어나? 빨리 밥 줘 🥺",
+        img1Text: "볼살 쭈욱 늘리기 대마왕 🐾",
+        img2Text: "이불 밖은 위험하다옹 👀",
+        img3Text: "초롱초롱 촉촉 눈망울 🥺",
         btnContact: "대망의 옹이 직접 만지러 가기 ✨"
       },
       en: {
@@ -230,7 +229,6 @@
       updateLanguage();
     });
 
-    // ----------------- [ 다크모드/라이트모드 작동 스크립트 ] -----------------
     const themeToggleBtn = document.getElementById('themeToggle');
     const rootHtml = document.documentElement;
 
@@ -254,7 +252,6 @@
       }
     });
 
-    // ----------------- [ 스크롤 진행 상황 게이지 ] -----------------
     window.addEventListener('scroll', () => {
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -262,7 +259,6 @@
       document.getElementById('progressBar').style.width = scrolled + '%';
     });
 
-    // ----------------- [ 커스텀 고양이 마우스 궤적 커서 ] -----------------
     const customCursor = document.getElementById('customCursor');
     document.addEventListener('mousemove', (e) => {
       customCursor.style.left = e.clientX + 'px';
@@ -272,7 +268,6 @@
     document.addEventListener('mousedown', () => { customCursor.classList.add('cursor-click'); });
     document.addEventListener('mouseup', () => { customCursor.classList.remove('cursor-click'); });
 
-    // ----------------- [ 배경 은은한 파스텔 파티클 생성 ] -----------------
     const particleContainer = document.getElementById('particleContainer');
     const emojis = ["🌸", "💖", "✨", "🐾"];
     for (let i = 0; i < 15; i++) {

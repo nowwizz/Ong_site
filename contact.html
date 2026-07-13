@@ -17,9 +17,14 @@
       font-family: 'OngiFont', sans-serif !important;
       cursor: none;
     }
+    
+    /* 텍스트와 아이콘 전체가 기분 좋게 함께 둥실거리는 애니메이션 */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(0.5deg); }
+      50% { transform: translateY(-6px) rotate(0.8deg); }
+    }
+    .animate-gentle {
+      animation: gentleFloat 4s infinite ease-in-out;
     }
     .floating-active { animation: gentleFloat 4.5s infinite ease-in-out; }
 
@@ -86,6 +91,7 @@
       z-index: 9999;
     }
     .cursor-click { transform: translate(-50%, -50%) scale(1.6) !important; }
+    
     @keyframes floatingParticle {
       0% { transform: translateY(100vh) scale(0); opacity: 0; }
       50% { opacity: 0.5; }
@@ -112,8 +118,9 @@
   <!-- 헤더 네비게이션 -->
   <header class="fixed top-0 left-0 w-full h-[80px] bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md border-b border-[#FFB5B0]/20 dark:border-white/10 z-[1000] transition-colors duration-300">
     <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
-      <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white">
-        <span class="text-[#FF6B8B] inline-block animate-gentle">🐾</span> 
+      <!-- 로고 전체를 감싸서 함께 둥실거리도록 적용 -->
+      <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white animate-gentle">
+        <span class="text-[#FF6B8B]">🐾</span> 
         <span data-i18n="logoTitle">옹이 포트폴리오</span>
       </a>
       
@@ -137,12 +144,13 @@
 
   <main class="pt-[80px] flex-grow z-10">
     <section class="py-12 md:py-20">
-      <div class="w-full max-w-[1100px] mx-auto px-6">
+      <div class="w-full max-w-[1100px] mx-auto px-6 flex flex-col gap-12">
         
+
         <!-- 다크 보드 플레이그라운드 박스 -->
         <div class="bg-[#1A1C1E] text-white rounded-[40px] px-6 py-16 md:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.18)] text-center max-w-[900px] mx-auto flex flex-col items-center gap-8 relative overflow-hidden">
           
-          <div class="flex flex-col gap-3 reveal-item delay-1">
+          <div class="flex flex-col gap-3 reveal-item delay-2">
             <h2 class="text-2.5xl md:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="stageTitle">
               피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨
             </h2>
@@ -152,9 +160,9 @@
           </div>
 
           <!-- 1단계 게이미피케이션: 옹이 모의고사 (락 상태) -->
-          <div id="quizContainer" class="w-full max-w-[500px] bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500 z-10 flex flex-col gap-4 reveal-item delay-2">
+          <div id="quizContainer" class="w-full max-w-[500px] bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500 z-10 flex flex-col gap-4 reveal-item delay-3">
             <h3 class="text-lg font-extrabold text-[#FFB5B0] flex items-center justify-center gap-1.5">
-              🎓 <span data-i18n="quizTitle">옹이 정수리 전용 통과 모의고사</span>
+              <span data-i18n="quizTitle">옹이 정수리 전용 통과 모의고사</span>
             </h3>
             <p class="text-xs text-white/50 font-bold" data-i18n="quizSubtitle">문제를 맞추어 옹이의 머리를 쓰다듬을 자격을 얻어보라냥!</p>
             
@@ -192,7 +200,30 @@
           </div>
 
         </div>
-
+                <!-- [추가 요구사항] 옹이 보호자 연락처 상세 프로필 카드 (동적 로드 대응) -->
+        <div class="w-full max-w-[900px] mx-auto bg-white dark:bg-[#1E1E1E] rounded-[40px] p-8 md:p-10 shadow-[0_20px_50px_rgba(255,181,176,0.1)] border-2 border-[#FFB5B0]/30 dark:border-white/5 reveal-item delay-1 flex flex-col md:flex-row items-center gap-8">
+          <div class="w-24 h-24 md:w-32 md:h-32 rounded-full bg-[#FFF2F3] dark:bg-[#2A1E20] border-4 border-[#FF6B8B] flex items-center justify-center text-4xl shadow-md">
+            🧑‍💻
+          </div>
+          <div class="flex-1 text-center md:text-left flex flex-col gap-3">
+            <h3 class="text-xl md:text-2xl font-extrabold text-[#1A1C1E] dark:text-white" data-i18n="ownerTitle">🐾 옹이의 동거인(보호자) 정보</h3>
+            <p class="text-sm text-[#FF6B8B] font-bold" data-i18n="ownerSub">"옹이와 컴파일 라이프를 함께하는 보호자라냥! 언제든 편하게 연락 달라옹!"</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs md:text-sm font-bold mt-2 text-[#70757F] dark:text-[#A0A5B0]">
+              <div class="flex items-center gap-2 justify-center md:justify-start">
+                <span class="text-base">👤</span> <span data-i18n="ownerName">이름: 지원</span>
+              </div>
+              <div class="flex items-center gap-2 justify-center md:justify-start">
+                <span class="text-base">📞</span> <span data-i18n="ownerPhone">연락처: 010-3333-3333</span>
+              </div>
+              <div class="flex items-center gap-2 justify-center md:justify-start">
+                <span class="text-base">✉️</span> <span data-i18n="ownerEmail">이메일: ongi_love@ssafy.com</span>
+              </div>
+              <div class="flex items-center gap-2 justify-center md:justify-start">
+                <span class="text-base">📸</span> <span data-i18n="ownerInsta">인스타: @ong_i_tuxedo</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -222,21 +253,26 @@
       container.appendChild(div);
     }
 
-    // ----------------- [ 다국어 번역 사전 ] -----------------
     const i18n = {
       ko: {
         logoTitle: "옹이 포트폴리오 🐾",
         navHome: "홈",
         navAbout: "소개",
         navGallery: "갤러리",
-        navContact: "연락처",
+        navContact: "쓰다듬기",
         stageTitle: "피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨",
         stageDesc: "마우스나 터치로 고양이 정수리 부근을 정성껏 쓰다듬어 주면, 쫀득하게 탄성 복원하는 둥실둥실 힐링을 맛볼 수 있다냥!",
         quizTitle: "🎓 옹이 정수리 전용 통과 모의고사",
         quizSubtitle: "문제를 맞추어 옹이의 머리를 쓰다듬을 자격을 얻어보라냥!",
         btnPetMe: "머리 부드럽게 쓰다듬기 (클릭!)",
         affinityText: "옹이와의 친밀 지수:",
-        pointsText: "포인트"
+        pointsText: "포인트",
+        ownerTitle: "🐾 옹이 집사 정보",
+        ownerSub: "옹이보다 서열 아래, 약 먹이고 밥 먹이고 모든 케어를 도맡아 옹이를 모시는 집사",
+        ownerName: "이름: 지원",
+        ownerPhone: "연락처: 010-3333-3333",
+        ownerEmail: "이메일: wi1767@naver.com",
+        ownerInsta: "인스타: @nowwizzz"
       },
       en: {
         logoTitle: "Ong-i Portfolio 🐾",
@@ -250,7 +286,13 @@
         quizSubtitle: "Solve the quiz first to earn the license to pet me!",
         btnPetMe: "Pet Me Gently! (Click)",
         affinityText: "Affinity Score:",
-        pointsText: "points"
+        pointsText: "points",
+        ownerTitle: "🐾 Ong-i's Guardian Information",
+        ownerSub: "Meet the human butler supporting Ong-i's compile life! Feel free to talk!",
+        ownerName: "Name: Ji-won",
+        ownerPhone: "Phone: +82 10-3333-3333",
+        ownerEmail: "Email: wi1767@naver.com",
+        ownerInsta: "Instagram: @nowwizzz"
       }
     };
 
@@ -272,7 +314,6 @@
       updateLanguage();
     });
 
-    // ----------------- [ 미니 퀴즈 게이지 작동 스크립트 ] -----------------
     const quizData = {
       ko: {
         q: "옹이의 현재 묘생 연륜(나이)은 몇 살일까요?",
@@ -310,13 +351,10 @@
         feedback.className = "text-xs font-bold text-[#FFB5B0] mt-1";
         feedback.textContent = currentLang === 'ko' ? "🎉 완벽한 정답이다냥! 잠금이 풀렸다옹!" : "🎉 Perfect! Crown Access Granted!";
         
-        // 퀴즈 창 숨기고 플레이그라운드 전격 오픈
         setTimeout(() => {
           container.style.display = 'none';
           playground.style.display = 'flex';
-          // 잠금 해제 후 플레이그라운드 영역에 다이내믹하게 페이드인 효과 부여
           playground.classList.add('reveal-item');
-          // 쓰다듬기 풍선 대사 세팅
           const bubble = document.getElementById('bubbleText');
           bubble.textContent = currentLang === 'ko' ? "내 정수리를 살살 쓰다듬어 주라냥! 기분이 조아진다냥~" : "Purr... Touch my crown gently to see hearts flying!";
         }, 1200);
@@ -355,23 +393,19 @@
       score++;
       document.getElementById('scoreText').textContent = score;
 
-      // 무작위 고양이 멘트 전송
       const replies = meowReplies[currentLang];
       document.getElementById('bubbleText').textContent = replies[Math.floor(Math.random() * replies.length)];
 
-      // 쫀득탄성 애니메이션 트리거
       const frame = document.getElementById('catFrame');
       frame.classList.remove('squish-action');
       void frame.offsetWidth;
       frame.classList.add('squish-action');
 
-      // 머리 파동 연출 가동
       const swipe = document.getElementById('swipeLight');
       swipe.classList.remove('swipe-active');
       void swipe.offsetWidth;
       swipe.classList.add('swipe-active');
 
-      // 하트 분사
       const rect = frame.getBoundingClientRect();
       const originX = e && e.clientX ? e.clientX : (rect.left + rect.width / 2);
       const originY = e && e.clientY ? e.clientY : (rect.top + rect.height / 3);
@@ -398,7 +432,6 @@
       }
     }
 
-    // ----------------- [ 다크모드/라이트모드 작동 스크립트 ] -----------------
     const themeToggleBtn = document.getElementById('themeToggle');
     const rootHtml = document.documentElement;
 
@@ -422,7 +455,6 @@
       }
     });
 
-    // ----------------- [ 스크롤 진행 상황 게이지 ] -----------------
     window.addEventListener('scroll', () => {
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -430,7 +462,6 @@
       document.getElementById('progressBar').style.width = scrolled + '%';
     });
 
-    // ----------------- [ 커스텀 고양이 마우스 궤적 커서 ] -----------------
     const customCursor = document.getElementById('customCursor');
     document.addEventListener('mousemove', (e) => {
       customCursor.style.left = e.clientX + 'px';
@@ -440,7 +471,6 @@
     document.addEventListener('mousedown', () => { customCursor.classList.add('cursor-click'); });
     document.addEventListener('mouseup', () => { customCursor.classList.remove('cursor-click'); });
 
-    // ----------------- [ 배경 은은한 파스텔 파티클 생성 ] -----------------
     const particleContainer = document.getElementById('particleContainer');
     const emojis = ["🌸", "💖", "✨", "🐾"];
     for (let i = 0; i < 15; i++) {

@@ -17,11 +17,15 @@
       font-family: 'OngiFont', sans-serif !important;
       cursor: none;
     }
+    
+    /* 텍스트와 아이콘 전체가 기분 좋게 함께 둥실거리는 애니메이션 */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(1deg); }
+      50% { transform: translateY(-6px) rotate(0.8deg); }
     }
-    .animate-gentle { animation: gentleFloat 4s infinite ease-in-out; }
+    .animate-gentle {
+      animation: gentleFloat 4s infinite ease-in-out;
+    }
 
     /* 페이지 순차적 등장 페이드인 애니메이션 */
     @keyframes fadeInUpCascade {
@@ -57,6 +61,7 @@
       z-index: 9999;
     }
     .cursor-click { transform: translate(-50%, -50%) scale(1.6) !important; }
+    
     @keyframes floatingParticle {
       0% { transform: translateY(100vh) scale(0); opacity: 0; }
       50% { opacity: 0.5; }
@@ -83,8 +88,9 @@
   <!-- 상단 네비게이션 헤더 -->
   <header class="fixed top-0 left-0 w-full h-[80px] bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-md border-b border-[#FFB5B0]/20 dark:border-white/10 z-[1000] transition-colors duration-300">
     <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
-      <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white">
-        <span class="text-[#FF6B8B] inline-block animate-gentle">🐾</span> 
+      <!-- 로고 전체를 감싸서 함께 둥실거리도록 적용 -->
+      <a href="index.html" class="flex items-center gap-2 text-[1.1rem] md:text-[1.25rem] font-extrabold text-[#1A1C1E] dark:text-white animate-gentle">
+        <span class="text-[#FF6B8B]">🐾</span> 
         <span data-i18n="logoTitle">옹이 포트폴리오</span>
       </a>
       
@@ -111,7 +117,6 @@
     <section class="py-16 md:py-24">
       <div class="w-full max-w-[1100px] mx-auto px-6">
         
-        <!-- 타이틀 -->
         <div class="text-center mb-16 reveal-item delay-1">
           <h2 class="text-3xl md:text-4.5xl font-extrabold text-[#1A1C1E] dark:text-white tracking-tight mb-4">
             <span data-i18n="titleMain">옹이의 매력 탐구조사</span> 
@@ -124,7 +129,6 @@
 
         <!-- 3대 강점 카드 영역 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          <!-- 카드 1 -->
           <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center reveal-item delay-2">
             <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] dark:bg-[#2D1F21] flex justify-center items-center text-4xl mb-6">🥰</div>
             <h3 class="text-xl font-extrabold text-[#1A1C1E] dark:text-white mb-4" data-i18n="card1Title">극대화된 귀여움</h3>
@@ -133,7 +137,6 @@
             </p>
           </div>
 
-          <!-- 카드 2 -->
           <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center reveal-item delay-3">
             <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] dark:bg-[#2D1F21] flex justify-center items-center text-4xl mb-6">💌</div>
             <h3 class="text-xl font-extrabold text-[#1A1C1E] dark:text-white mb-4" data-i18n="card2Title">은근한 츤데레 매력</h3>
@@ -142,7 +145,6 @@
             </p>
           </div>
 
-          <!-- 카드 3 -->
           <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center reveal-item delay-4">
             <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] dark:bg-[#2D1F21] flex justify-center items-center text-4xl mb-6">🐢</div>
             <h3 class="text-xl font-extrabold text-[#1A1C1E] dark:text-white mb-4" data-i18n="card3Title">17살 지혜로운 장수묘</h3>
@@ -159,7 +161,6 @@
             <p class="text-xs md:text-sm text-[#FF6B8B] font-bold mt-2" data-i18n="timelineSubtitle">연도를 클릭하여 옹이의 역사를 상세 확인해보라냥!</p>
           </div>
 
-          <!-- 타임라인 네비 버튼들 -->
           <div class="flex justify-center flex-wrap gap-3 mb-10 border-b border-[#FFB5B0]/10 pb-6">
             <button onclick="showTimeline(2009, this)" class="timeline-btn px-6 py-2.5 rounded-full font-extrabold text-sm bg-[#FF6B8B] text-white shadow-md hover:scale-105 transition-all">2009</button>
             <button onclick="showTimeline(2015, this)" class="timeline-btn px-6 py-2.5 rounded-full font-extrabold text-sm bg-[#FFF2F3] dark:bg-[#252525] text-[#70757F] dark:text-[#A0A5B0] hover:scale-105 hover:bg-[#FFB5B0]/20 transition-all">2015</button>
@@ -167,9 +168,7 @@
             <button onclick="showTimeline(2026, this)" class="timeline-btn px-6 py-2.5 rounded-full font-extrabold text-sm bg-[#FFF2F3] dark:bg-[#252525] text-[#70757F] dark:text-[#A0A5B0] hover:scale-105 hover:bg-[#FFB5B0]/20 transition-all">2026</button>
           </div>
 
-          <!-- 타임라인 내용 디스플레이 보드 (트랜지션 효과용) -->
           <div id="timelineCard" class="bg-[#F8F9FA] dark:bg-[#252525] p-6 md:p-8 rounded-[28px] border border-[#FFB5B0]/20 dark:border-white/5 transition-all duration-300 transform translate-y-0 opacity-100 min-h-[160px] flex flex-col justify-center">
-            <!-- 기본 데이터 로드 -->
             <h4 class="text-xl font-extrabold text-[#FF6B8B] mb-2" id="timelineYear">2009년</h4>
             <p class="text-sm md:text-base font-bold text-[#1A1C1E] dark:text-white leading-relaxed mb-1" id="timelineMainText">턱시도를 완벽하게 차려입은 귀공자 옹이가 세상에 수줍게 태어나다!</p>
             <p class="text-xs md:text-sm text-gray-400 font-medium" id="timelineSubText">"첫 울음소리부터 컴파일이 잘 되는 우렁찬 고양이였다냥!"</p>
@@ -199,14 +198,13 @@
   </footer>
 
   <script>
-    // ----------------- [ 다국어 번역 사전 ] -----------------
     const i18n = {
       ko: {
         logoTitle: "옹이 포트폴리오 🐾",
         navHome: "홈",
         navAbout: "소개",
         navGallery: "갤러리",
-        navContact: "연락처",
+        navContact: "쓰다듬기",
         titleMain: "옹이의 매력 탐구조사",
         titleSub: "품격과 여유가 넘쳐 흐르는 고학력 묘르신의 시그니처 3대 무기!",
         card1Title: "극대화된 귀여움",
@@ -239,7 +237,6 @@
       }
     };
 
-    // 타임라인 다국어 전용 데이터
     const timelineData = {
       ko: {
         2009: { year: "2009년", main: "귀티 나는 턱시도를 입은 옹이, 기적적으로 지구에 내려앉다!", sub: "“컴파일 에러가 나지 않는 우렁찬 첫 울음소리를 냈다옹!”" },
@@ -265,7 +262,6 @@
       });
       document.getElementById('langToggle').textContent = currentLang === 'ko' ? 'EN' : 'KO';
       
-      // 현재 타임라인 카드 내용도 동기화 갱신
       const activeBtn = document.querySelector('.timeline-btn.bg-\\[\\#FF6B8B\\]');
       if (activeBtn) {
         const activeYear = parseInt(activeBtn.textContent);
@@ -282,15 +278,12 @@
       updateLanguage();
     });
 
-    // ----------------- [ 인터랙티브 타임라인 핸들링 ] -----------------
     function showTimeline(year, btn) {
-      // 버튼 하이라이트 전환
       document.querySelectorAll('.timeline-btn').forEach(b => {
         b.className = "timeline-btn px-6 py-2.5 rounded-full font-extrabold text-sm bg-[#FFF2F3] dark:bg-[#252525] text-[#70757F] dark:text-[#A0A5B0] hover:scale-105 hover:bg-[#FFB5B0]/20 transition-all";
       });
       btn.className = "timeline-btn px-6 py-2.5 rounded-full font-extrabold text-sm bg-[#FF6B8B] text-white shadow-md hover:scale-105 transition-all";
 
-      // 텍스트 트랜지션 애니메이션 부여
       const card = document.getElementById('timelineCard');
       card.style.opacity = '0';
       card.style.transform = 'translateY(10px)';
@@ -306,7 +299,6 @@
       }, 200);
     }
 
-    // ----------------- [ 다크모드/라이트모드 작동 스크립트 ] -----------------
     const themeToggleBtn = document.getElementById('themeToggle');
     const rootHtml = document.documentElement;
 
@@ -330,7 +322,6 @@
       }
     });
 
-    // ----------------- [ 스크롤 진행 상황 게이지 ] -----------------
     window.addEventListener('scroll', () => {
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -338,7 +329,6 @@
       document.getElementById('progressBar').style.width = scrolled + '%';
     });
 
-    // ----------------- [ 커스텀 고양이 마우스 궤적 커서 ] -----------------
     const customCursor = document.getElementById('customCursor');
     document.addEventListener('mousemove', (e) => {
       customCursor.style.left = e.clientX + 'px';
@@ -348,7 +338,6 @@
     document.addEventListener('mousedown', () => { customCursor.classList.add('cursor-click'); });
     document.addEventListener('mouseup', () => { customCursor.classList.remove('cursor-click'); });
 
-    // ----------------- [ 배경 은은한 파스텔 파티클 생성 ] -----------------
     const particleContainer = document.getElementById('particleContainer');
     const emojis = ["🌸", "💖", "✨", "🐾"];
     for (let i = 0; i < 15; i++) {
