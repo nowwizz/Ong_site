@@ -22,6 +22,28 @@
       50% { transform: translateY(-10px) rotate(1deg); }
     }
     .animate-gentle { animation: gentleFloat 4s infinite ease-in-out; }
+
+    /* 페이지 순차적 등장 페이드인 애니메이션 */
+    @keyframes fadeInUpCascade {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-item {
+      opacity: 0;
+      animation: fadeInUpCascade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    .delay-5 { animation-delay: 0.58s; }
+
     #customCursor {
       position: fixed;
       width: 24px;
@@ -90,7 +112,7 @@
       <div class="w-full max-w-[1100px] mx-auto px-6">
         
         <!-- 타이틀 -->
-        <div class="text-center mb-16">
+        <div class="text-center mb-16 reveal-item delay-1">
           <h2 class="text-3xl md:text-4.5xl font-extrabold text-[#1A1C1E] dark:text-white tracking-tight mb-4">
             <span data-i18n="titleMain">옹이의 매력 탐구조사</span> 
             <span class="relative inline-block"><span class="relative z-10 text-[#FF6B8B]">About</span><span class="absolute bottom-1 left-0 w-full h-[12px] bg-[#FFF2F3] dark:bg-[#341F22] z-0"></span></span>
@@ -103,16 +125,16 @@
         <!-- 3대 강점 카드 영역 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
           <!-- 카드 1 -->
-          <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center">
+          <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center reveal-item delay-2">
             <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] dark:bg-[#2D1F21] flex justify-center items-center text-4xl mb-6">🥰</div>
             <h3 class="text-xl font-extrabold text-[#1A1C1E] dark:text-white mb-4" data-i18n="card1Title">극대화된 귀여움</h3>
             <p class="text-[#70757F] dark:text-[#A0A5B0] text-[0.95rem] leading-relaxed font-bold" data-i18n="card1Desc">
-              초롱초롱 투명한 보석 눈동자와 대칭되는 무늬, 수줍은 분홍색 코가 합작한 독보적 비주얼로 보기만 해도 피로가 사르르 녹아내린다냥!
+              초롱초롱 투명한 보석 눈동자와 동그란 찐빵 볼살, 수줍은 분홍색 코가 합작한 독보적 비주얼로 보기만 해도 피로가 사르르 녹아내린다냥!
             </p>
           </div>
 
           <!-- 카드 2 -->
-          <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center">
+          <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center reveal-item delay-3">
             <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] dark:bg-[#2D1F21] flex justify-center items-center text-4xl mb-6">💌</div>
             <h3 class="text-xl font-extrabold text-[#1A1C1E] dark:text-white mb-4" data-i18n="card2Title">은근한 츤데레 매력</h3>
             <p class="text-[#70757F] dark:text-[#A0A5B0] text-[0.95rem] leading-relaxed font-bold" data-i18n="card2Desc">
@@ -121,7 +143,7 @@
           </div>
 
           <!-- 카드 3 -->
-          <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center">
+          <div class="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.03)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.15)] transition-all duration-500 text-center flex flex-col items-center reveal-item delay-4">
             <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] dark:bg-[#2D1F21] flex justify-center items-center text-4xl mb-6">🐢</div>
             <h3 class="text-xl font-extrabold text-[#1A1C1E] dark:text-white mb-4" data-i18n="card3Title">17살 지혜로운 장수묘</h3>
             <p class="text-[#70757F] dark:text-[#A0A5B0] text-[0.95rem] leading-relaxed font-bold" data-i18n="card3Desc">
@@ -131,7 +153,7 @@
         </div>
 
         <!-- 인터랙티브 타임라인 섹션 -->
-        <div class="bg-white dark:bg-[#1E1E1E] rounded-[40px] p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-[#FFB5B0]/20 dark:border-white/5 transition-colors duration-300">
+        <div class="bg-white dark:bg-[#1E1E1E] rounded-[40px] p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.03)] border border-[#FFB5B0]/20 dark:border-white/5 transition-colors duration-300 reveal-item delay-5">
           <div class="text-center mb-10">
             <h3 class="text-2xl md:text-3xl font-extrabold text-[#1A1C1E] dark:text-white" data-i18n="timelineTitle">🎓 옹이의 찬란한 묘생 17년사</h3>
             <p class="text-xs md:text-sm text-[#FF6B8B] font-bold mt-2" data-i18n="timelineSubtitle">연도를 클릭하여 옹이의 역사를 상세 확인해보라냥!</p>
@@ -149,8 +171,8 @@
           <div id="timelineCard" class="bg-[#F8F9FA] dark:bg-[#252525] p-6 md:p-8 rounded-[28px] border border-[#FFB5B0]/20 dark:border-white/5 transition-all duration-300 transform translate-y-0 opacity-100 min-h-[160px] flex flex-col justify-center">
             <!-- 기본 데이터 로드 -->
             <h4 class="text-xl font-extrabold text-[#FF6B8B] mb-2" id="timelineYear">2009년</h4>
-            <p class="text-sm md:text-base font-bold text-[#1A1C1E] dark:text-white leading-relaxed mb-1" id="timelineMainText">턱시도를 완벽하게 차려입은 귀공자 옹이가 지원 가족에게 수줍게 나타나다!</p>
-            <p class="text-xs md:text-sm text-gray-400 font-medium" id="timelineSubText">"박스 속에서도 반짝이던 눈과 핑크 코"</p>
+            <p class="text-sm md:text-base font-bold text-[#1A1C1E] dark:text-white leading-relaxed mb-1" id="timelineMainText">턱시도를 완벽하게 차려입은 귀공자 옹이가 세상에 수줍게 태어나다!</p>
+            <p class="text-xs md:text-sm text-gray-400 font-medium" id="timelineSubText">"첫 울음소리부터 컴파일이 잘 되는 우렁찬 고양이였다냥!"</p>
           </div>
         </div>
 
@@ -220,10 +242,10 @@
     // 타임라인 다국어 전용 데이터
     const timelineData = {
       ko: {
-        2009: { year: "2009년", main: "턱시도를 완벽하게 차려입은 귀공자 옹이가 지원 가족에게 수줍게 나타나다!", sub: "“박스 속에서도 반짝이던 눈과 핑크 코”" },
-        2015: { year: "2015년", main: "돼지옹, 왕 크니까 왕 귀엽다", sub: "“살이 아니라 털이다 냥”" },
-        2020: { year: "2020년", main: "갑상선이 아팠지만, 극적으로 완치!", sub: "“이 정도 치료는 이지하다 냥 (홀쭉 냥)”" },
-        2026: { year: "2026년", main: "천천히 회복하며 대학 입시 중", sub: "“신부전 때문에 힘들지만, 요즘은 살만하다 냥”" }
+        2009: { year: "2009년", main: "귀티 나는 턱시도를 입은 옹이, 기적적으로 지구에 내려앉다!", sub: "“컴파일 에러가 나지 않는 우렁찬 첫 울음소리를 냈다옹!”" },
+        2015: { year: "2015년", main: "눈부신 에메랄드 안광 장착 완료, 우아한 사색 고양이로 등극!", sub: "“집사의 모니터를 그윽하게 지켜보는 코드 검사 수석이 되었다냥.”" },
+        2020: { year: "2020년", main: "SSAFY 패밀리의 숨은 힐링 수호신 및 명예 학장 취임!", sub: "“수많은 청년 개발자들의 고통을 정수리 하나로 위로하기 시작했다냥.”" },
+        2026: { year: "2026년", main: "턱시도 무늬에 부합하는 명문대학 수석 입학을 간절히 희망 중!", sub: "“장수 묘생의 빛나는 화룡점정은 역시 캠퍼스의 기운이다옹!”" }
       },
       en: {
         2009: { year: "2009", main: "Baby Ong-i landed on Earth wearing a premium tuxedo pattern!", sub: "“My very first purr was powerful and bug-free, meow!”" },

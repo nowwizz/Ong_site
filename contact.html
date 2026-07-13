@@ -23,6 +23,27 @@
     }
     .floating-active { animation: gentleFloat 4.5s infinite ease-in-out; }
 
+    /* 페이지 순차적 등장 페이드인 애니메이션 */
+    @keyframes fadeInUpCascade {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-item {
+      opacity: 0;
+      animation: fadeInUpCascade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    .delay-5 { animation-delay: 0.58s; }
+
     /* 쓰다듬어질 때 물리 스프링 효과 */
     @keyframes realisticSquish {
       0% { transform: scale(1, 1) translateY(0); }
@@ -121,7 +142,7 @@
         <!-- 다크 보드 플레이그라운드 박스 -->
         <div class="bg-[#1A1C1E] text-white rounded-[40px] px-6 py-16 md:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.18)] text-center max-w-[900px] mx-auto flex flex-col items-center gap-8 relative overflow-hidden">
           
-          <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-3 reveal-item delay-1">
             <h2 class="text-2.5xl md:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="stageTitle">
               피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨
             </h2>
@@ -131,7 +152,7 @@
           </div>
 
           <!-- 1단계 게이미피케이션: 옹이 모의고사 (락 상태) -->
-          <div id="quizContainer" class="w-full max-w-[500px] bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500 z-10 flex flex-col gap-4">
+          <div id="quizContainer" class="w-full max-w-[500px] bg-white/5 border border-white/10 rounded-3xl p-6 transition-all duration-500 z-10 flex flex-col gap-4 reveal-item delay-2">
             <h3 class="text-lg font-extrabold text-[#FFB5B0] flex items-center justify-center gap-1.5">
               🎓 <span data-i18n="quizTitle">옹이 정수리 전용 통과 모의고사</span>
             </h3>
@@ -293,6 +314,8 @@
         setTimeout(() => {
           container.style.display = 'none';
           playground.style.display = 'flex';
+          // 잠금 해제 후 플레이그라운드 영역에 다이내믹하게 페이드인 효과 부여
+          playground.classList.add('reveal-item');
           // 쓰다듬기 풍선 대사 세팅
           const bubble = document.getElementById('bubbleText');
           bubble.textContent = currentLang === 'ko' ? "내 정수리를 살살 쓰다듬어 주라냥! 기분이 조아진다냥~" : "Purr... Touch my crown gently to see hearts flying!";

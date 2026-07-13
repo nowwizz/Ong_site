@@ -13,7 +13,6 @@
     }
   </script>
   <style>
-    /* 다운로드 폰트 적용 */
     @font-face {
       font-family: 'OngiFont';
       src: url('ong-i-font.ttf') format('truetype');
@@ -34,6 +33,27 @@
     .animate-gentle {
       animation: gentleFloat 4s infinite ease-in-out;
     }
+
+    /* 페이지 순차적 등장 페이드인 애니메이션 */
+    @keyframes fadeInUpCascade {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-item {
+      opacity: 0;
+      animation: fadeInUpCascade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    .delay-5 { animation-delay: 0.58s; }
 
     /* 배경 은은한 파티클 데코레이션 */
     @keyframes floatingParticle {
@@ -125,9 +145,9 @@
       <div class="w-full max-w-[1100px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-12">
         
         <!-- 왼쪽: 타이틀 텍스트 -->
-        <div class="flex-1 text-center md:text-left flex flex-col gap-6">
+        <div class="flex-1 text-center md:text-left flex flex-col gap-6 reveal-item delay-1">
           <div class="inline-flex self-center md:self-start bg-[#FFF2F3] dark:bg-[#2A1E20] border border-[#FFB5B0]/30 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold text-[#FF6B8B]">
-            🐱 <span data-i18n="heroBadge">SSAFY 13기 동료들의 수호신냥</span>
+            🐱 <span data-i18n="heroBadge">지원 가족의 막둥이이자 귀염둥이 고양이</span>
           </div>
           <h1 class="text-4xl md:text-5.5xl font-extrabold text-[#1A1C1E] dark:text-white leading-tight">
             <span data-i18n="heroGreeting">안녕! 나는</span> <span class="text-[#FF6B8B]">옹이</span><span data-i18n="heroGreetingEnd">다옹</span>
@@ -146,7 +166,7 @@
         </div>
 
         <!-- 오른쪽: 옹이 최신 실물 사진 (학사모 느낌 일러스트와 찰떡) -->
-        <div class="flex-1 flex justify-center">
+        <div class="flex-1 flex justify-center reveal-item delay-2">
           <div class="relative w-[280px] h-[380px] md:w-[320px] md:h-[430px] rounded-[48px] bg-gradient-to-br from-[#FFF2F3] to-[#FFB5B0]/20 dark:from-[#231A1C] dark:to-[#121212] p-4 shadow-[0_30px_70px_rgba(255,181,176,0.2)] animate-gentle group overflow-hidden border-4 border-white dark:border-zinc-800">
             <img src="ChatGPT Image 2026년 7월 13일 오전 10_28_23.png" alt="고학력 옹이 실물 비주얼" class="w-full h-full object-contain filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)] transition-transform duration-500 group-hover:scale-[1.08]" onerror="fallbackImage(this, '🎓', '옹이 사진 불러오기 대기 중냥')">
             
@@ -164,13 +184,13 @@
     <section class="py-16 bg-white dark:bg-[#1A1C1E] border-t border-[#FFB5B0]/10 dark:border-white/5 transition-colors duration-300">
       <div class="w-full max-w-[800px] mx-auto px-6">
         
-        <div class="text-center mb-12 flex flex-col gap-3">
+        <div class="text-center mb-12 flex flex-col gap-3 reveal-item delay-3">
           <h2 class="text-2.5xl md:text-3.5xl font-extrabold text-[#1A1C1E] dark:text-white" data-i18n="gbookTitle">🐾 옹이의 응원 방명록</h2>
           <p class="text-[#70757F] dark:text-[#A0A5B0] text-sm md:text-base font-bold" data-i18n="gbookSubtitle">SSAFY 동료들아, 옹이에게 귀여운 응원의 한마디를 남겨달라옹!</p>
         </div>
 
         <!-- 방명록 입력 폼 -->
-        <form id="gbookForm" class="bg-[#F8F9FA] dark:bg-[#252525] p-6 rounded-[32px] border border-[#FFB5B0]/20 dark:border-white/10 shadow-sm flex flex-col gap-4">
+        <form id="gbookForm" class="bg-[#F8F9FA] dark:bg-[#252525] p-6 rounded-[32px] border border-[#FFB5B0]/20 dark:border-white/10 shadow-sm flex flex-col gap-4 reveal-item delay-4">
           <div class="flex flex-col sm:flex-row gap-4">
             <input type="text" id="gbookName" placeholder="너의 닉네임 (Your Nickname)" required class="flex-1 px-5 py-3.5 rounded-2xl border border-[#FFB5B0]/35 bg-white dark:bg-[#1E1E1E] text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#FF6B8B] dark:border-white/20 dark:text-white" />
             
@@ -192,7 +212,7 @@
         </form>
 
         <!-- 방명록 동적 렌더링 리스트 -->
-        <div id="gbookList" class="mt-10 flex flex-col gap-4 max-h-[400px] overflow-y-auto pr-2">
+        <div id="gbookList" class="mt-10 flex flex-col gap-4 max-h-[400px] overflow-y-auto pr-2 reveal-item delay-5">
           <!-- 스크립트에서 자동 주입됨 -->
         </div>
 

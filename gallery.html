@@ -22,6 +22,28 @@
       50% { transform: translateY(-10px) rotate(1deg); }
     }
     .animate-gentle { animation: gentleFloat 4s infinite ease-in-out; }
+
+    /* 페이지 순차적 등장 페이드인 애니메이션 */
+    @keyframes fadeInUpCascade {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-item {
+      opacity: 0;
+      animation: fadeInUpCascade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    .delay-5 { animation-delay: 0.58s; }
+
     #customCursor {
       position: fixed;
       width: 24px;
@@ -88,7 +110,7 @@
     <section class="py-16 md:py-24">
       <div class="w-full max-w-[1100px] mx-auto px-6">
         
-        <div class="text-center mb-16">
+        <div class="text-center mb-16 reveal-item delay-1">
           <h2 class="text-3xl md:text-4.5xl font-extrabold text-[#1A1C1E] dark:text-white tracking-tight mb-4">
             <span data-i18n="galleryMain">실물 옹이의 눈부신 비주얼</span> 
             <span class="relative inline-block"><span class="relative z-10 text-[#FF6B8B]">Gallery</span><span class="absolute bottom-1 left-0 w-full h-[12px] bg-[#FFF2F3] dark:bg-[#341F22] z-0"></span></span>
@@ -102,7 +124,7 @@
         <div class="flex flex-wrap gap-10 justify-center items-center py-6">
           
           <!-- 폴라로이드 1 -->
-          <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:-rotate-2 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10">
+          <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:-rotate-2 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10 reveal-item delay-2">
             <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">
               <img src="IMG_7943.jpeg" alt="볼살 쭈욱 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '😼', 'IMG_7943.jpeg 필요')">
             </div>
@@ -110,7 +132,7 @@
           </div>
 
           <!-- 폴라로이드 2 -->
-          <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:rotate-2 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10">
+          <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:rotate-2 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10 reveal-item delay-3">
             <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">
               <img src="IMG_7946.jpeg" alt="이불 속 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '🛏️', 'IMG_7946.jpeg 필요')">
             </div>
@@ -118,7 +140,7 @@
           </div>
 
           <!-- 폴라로이드 3 -->
-          <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:-rotate-1 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10">
+          <div class="bg-white dark:bg-[#1E1E1E] p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_50px_rgba(255,107,139,0.1)] hover:scale-[1.06] hover:-rotate-1 transition-all duration-300 cursor-pointer w-[280px] border border-[#FFB5B0]/10 reveal-item delay-4">
             <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 dark:bg-zinc-800 flex items-center justify-center">
               <img src="IMG_9967.jpeg" alt="눈빛 발사 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '✨', 'IMG_9967.jpeg 필요')">
             </div>
@@ -127,7 +149,7 @@
 
         </div>
 
-        <div class="text-center mt-16">
+        <div class="text-center mt-16 reveal-item delay-5">
           <a href="contact.html" class="inline-flex items-center gap-3 bg-[#1A1C1E] dark:bg-white dark:text-[#1A1C1E] text-white font-extrabold px-8 py-4 rounded-full shadow-lg hover:bg-[#FF6B8B] hover:shadow-[#FFB5B0]/40 transition-all duration-300 text-[1.05rem]" data-i18n="btnContact">
             대망의 옹이 직접 만지러 가기 ✨
           </a>
