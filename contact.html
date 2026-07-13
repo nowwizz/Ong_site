@@ -4,250 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>옹이의 포트폴리오 - 연락처 🐾</title>
+  <!-- Tailwind CSS CDN 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --color-black: #1A1C1E;
-      --color-white: #FFFFFF;
-      --color-light-gray: #F8F9FA;
-      --color-pink-primary: #FFB5B0;
-      --color-pink-soft: #FFF2F3;
-      --color-pink-deep: #FF6B8B;
-      --color-text-dark: #2B2D31;
-      --color-text-light: #70757F;
-      
-      --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --shadow-soft: 0 15px 40px rgba(26, 28, 30, 0.05);
-      --shadow-hover: 0 20px 40px rgba(255, 181, 176, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      color: var(--color-text-dark);
-      background-color: var(--color-light-gray);
-    }
-
-    body {
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 헤더 네비게이션 고정 */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 181, 176, 0.15);
-      z-index: 1000;
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 850;
-      color: var(--color-black);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .nav-item {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--color-text-light);
-      position: relative;
-      padding: 8px 0;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover {
-      color: var(--color-black);
-    }
-
-    /* 현재 활성화된 페이지 하이라이트 스타일 (연락처 active) */
-    .nav-item.active {
-      color: var(--color-pink-deep);
-      font-weight: 850;
-    }
-
-    .nav-item::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%) scaleX(0);
-      width: 100%;
-      height: 3px;
-      background-color: var(--color-pink-primary);
-      border-radius: 2px;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover::after,
-    .nav-item.active::after {
-      transform: translateX(-50%) scaleX(1);
-    }
-
-    .nav-item.active::after {
-      background-color: var(--color-pink-deep);
-    }
-
-    main {
-      padding-top: 80px;
-    }
-
-    /* 연락처 전용 인터랙티브 놀이터 */
-    .contact-view-section {
-      padding: 80px 0;
-      background-color: var(--color-light-gray);
-      min-height: calc(100vh - 80px);
-    }
-
-    .cta-box {
-      background-color: var(--color-black);
-      color: var(--color-white);
-      border-radius: 40px;
-      padding: 80px 48px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
-      text-align: center;
-    }
-
-    .cta-inner-title {
-      font-size: 2.3rem;
-      font-weight: 900;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-
-    .cta-inner-desc {
-      font-size: 1.1rem;
-      color: #A5AAB5;
-      margin-bottom: 44px;
-    }
-
-    .interact-playground {
-      max-width: 440px;
-      margin: 0 auto;
-      background-color: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 32px;
-      padding: 36px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      position: relative;
-    }
-
-    .status-bubble {
-      background-color: rgba(255, 255, 255, 0.12);
-      padding: 14px 24px;
-      border-radius: 18px;
-      font-size: 0.98rem;
-      color: var(--color-white);
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      transition: var(--transition-smooth);
-      word-break: keep-all;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    /* 옹이 실제 투명 누끼 컷 (ChatGPT Image 2026년 7월 13일 오전 10_28_23.png) */
-    .cat-sticker-frame {
-      position: relative;
-      width: 260px;
-      height: 380px;
-      overflow: visible; /* 잔상 및 이모지 사방 노출을 위해 */
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-drag: none;
-      transition: transform 0.2s ease-out;
-      transform-origin: bottom center;
-      animation: gentleFloat 4s infinite ease-in-out; /* 평소 부드러운 둥실둥실 */
-    }
-
-    .cat-sticker-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none; /* 브라우저 드래그 이벤트 차단 */
-      filter: drop-shadow(0 15px 20px rgba(0,0,0,0.4));
-    }
-
-    /* 쓰다듬어질 때 지나가는 리얼 손길 레이저 피드백 잔상 */
-    .hand-stroke-overlay {
-      position: absolute;
-      top: 20%;
-      left: 30%;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(255,181,176,0.45) 0%, rgba(255,255,255,0) 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 10;
-    }
-
-    .hand-stroke-active {
-      animation: petHandSwipe 0.5s ease-out forwards;
-    }
-
-    /* 평소의 편안한 둥실둥실 */
+    /* 기본 둥실둥실 유연한 둥둥 궤도 */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-8px) rotate(0.5deg); }
     }
+    .floating-active {
+      animation: gentleFloat 4.5s infinite ease-in-out;
+    }
 
-    /* 지긋이 눌렸다가 튀어오르는 완벽한 젤리 탄성 물리 효과 */
-    @keyframes realisticPetting {
+    /* 쓰다듬어질 때 지긋이 눌렸다가 늘어나며 튕겨 오르는 고탄성 2D 물리 스프링 스쿼시 효과 */
+    @keyframes realisticSquish {
       0% {
         transform: scale(1, 1) translateY(0);
       }
       15% {
-        transform: scale(1.15, 0.78) translateY(24px) rotate(-1.5deg);
+        transform: scale(1.15, 0.78) translateY(20px) rotate(-1.5deg);
       }
       35% {
-        transform: scale(0.88, 1.18) translateY(-14px) rotate(2deg);
+        transform: scale(0.88, 1.16) translateY(-12px) rotate(2deg);
       }
       55% {
-        transform: scale(1.05, 0.92) translateY(5px) rotate(-1deg);
+        transform: scale(1.05, 0.93) translateY(4px) rotate(-1deg);
       }
       75% {
         transform: scale(0.97, 1.03) translateY(-2px) rotate(0.5deg);
@@ -256,69 +37,34 @@
         transform: scale(1, 1) translateY(0);
       }
     }
+    .squish-action {
+      animation: realisticSquish 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.35) forwards !important;
+    }
 
-    /* 손길 휙 지나가는 슬라이드 시각효과 */
-    @keyframes petHandSwipe {
+    /* 쓰다듬는 손길 불빛 잔상 쓸기 */
+    @keyframes petSwipe {
       0% {
-        transform: translate(-50%, -50%) scale(0.2) rotate(-20deg);
+        transform: translate(-50%, -50%) scale(0.2) rotate(-15deg);
         opacity: 0;
       }
       20% {
-        opacity: 0.8;
+        opacity: 0.85;
       }
       60% {
-        transform: translate(20%, 30%) scale(1.2) rotate(15deg);
+        transform: translate(30%, 30%) scale(1.1) rotate(15deg);
         opacity: 0.3;
       }
       100% {
-        transform: translate(50%, 60%) scale(1.5) rotate(30deg);
+        transform: translate(60%, 60%) scale(1.4) rotate(30deg);
         opacity: 0;
       }
     }
-
-    .bounce-action {
-      animation: realisticPetting 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards !important;
+    .swipe-active {
+      animation: petSwipe 0.5s ease-out forwards;
     }
 
-    .interact-cat-button {
-      background-color: var(--color-pink-primary);
-      color: var(--color-black);
-      font-size: 1.1rem;
-      font-weight: 850;
-      padding: 16px 36px;
-      border-radius: 50px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 8px 20px rgba(255, 181, 176, 0.3);
-      transition: var(--transition-smooth);
-    }
-
-    .interact-cat-button:hover {
-      background-color: var(--color-white);
-      transform: scale(1.05) translateY(-2px);
-    }
-
-    .interact-cat-button:active {
-      transform: scale(0.95);
-    }
-
-    .love-counter {
-      font-size: 0.98rem;
-      color: var(--color-pink-soft);
-      font-weight: 600;
-    }
-
-    /* 사방으로 뿜어져 나가는 하트 파티클 */
-    .effect-particle {
-      position: absolute;
-      pointer-events: none;
-      font-size: 2.2rem;
-      animation: particleFly 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-      z-index: 100;
-    }
-
-    @keyframes particleFly {
+    /* 뿜어져 나오는 하트들 확산 이동 */
+    @keyframes heartFly {
       0% {
         opacity: 1;
         transform: translate(-50%, -50%) translate(0, 0) scale(0.6) rotate(0deg);
@@ -328,240 +74,188 @@
         transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot));
       }
     }
-
-    /* 이미지 깨짐 대비 대체 플레이트 */
-    .img-fallback-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, var(--color-pink-soft) 0%, var(--color-white) 100%);
-      border-radius: 28px;
-      color: var(--color-text-dark);
-      padding: 20px;
-    }
-
-    /* 푸터 스타일 */
-    footer {
-      background-color: var(--color-black);
-      color: rgba(255, 255, 255, 0.5);
-      padding: 44px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .footer-link {
-      color: rgba(255, 255, 255, 0.7);
-      font-weight: 600;
-      transition: var(--transition-smooth);
-    }
-
-    .footer-link:hover {
-      color: var(--color-pink-primary);
-    }
-
-    @media (max-width: 768px) {
-      .cta-inner-title {
-        font-size: 1.85rem;
-      }
-      header {
-        height: 70px;
-      }
-      .logo {
-        font-size: 1.1rem;
-      }
-      .nav-links {
-        gap: 16px;
-      }
-      .nav-item {
-        font-size: 0.9rem;
-      }
-      .cat-sticker-frame {
-        width: 220px;
-        height: 320px;
-      }
+    .particle-heart {
+      position: absolute;
+      pointer-events: none;
+      font-size: 2.2rem;
+      animation: heartFly 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      z-index: 100;
     }
   </style>
 </head>
-<body>
+<body class="bg-[#F8F9FA] text-[#2B2D31] font-sans overflow-x-hidden">
 
   <!-- 상단 네비게이션 헤더 (고정) -->
-  <header>
-    <div class="container header-content">
-      <a href="index.html" class="logo">
-        <span style="color: var(--color-pink-primary);">🐾</span> 옹이 포트폴리오
+  <header class="fixed top-0 left-0 w-full h-[80px] bg-white/85 backdrop-blur-md border-b border-[#FFB5B0]/15 z-[1000] transition-all duration-300">
+    <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
+      <a href="index.html" class="flex items-center gap-2 md:gap-2.5 text-[1.1rem] md:text-[1.25rem] font-[850] text-[#1A1C1E]">
+        <span class="text-[#FF6B8B] inline-block floating-active">🐾</span> 옹이 포트폴리오
       </a>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item">홈</a>
-        <a href="about.html" class="nav-item">소개</a>
-        <a href="gallery.html" class="nav-item">갤러리</a>
-        <a href="contact.html" class="nav-item active">연락처</a>
+      <nav class="flex gap-4 md:gap-[28px]">
+        <a href="index.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">홈</a>
+        <a href="about.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">소개</a>
+        <a href="gallery.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">갤러리</a>
+        <!-- '연락처' 활성화 표시 (Active) -->
+        <a href="contact.html" class="text-[0.9rem] md:text-[0.98rem] font-[850] text-[#FF6B8B] relative py-2 transition-all duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-100 after:w-full after:h-[3px] after:bg-[#FF6B8B] after:rounded-[2px] after:transition-all after:duration-300">연락처</a>
       </nav>
     </div>
   </header>
 
   <!-- 메인 연락처 및 시뮬레이터 섹션 -->
-  <main>
-    <section class="contact-view-section">
-      <div class="container">
-        <div class="cta-box">
-          <h2 class="cta-inner-title">피로가 싹 가시는 옹이 쓰다듬기 힐링 스테이지</h2>
-          <p class="cta-inner-desc">
-            아래 귀여운 눈빛으로 올려다보는 <b>실물 옹이 스티커(ChatGPT Image 2026년 7월 13일 오전 10_28_23.png)</b>를 직접 마우스나 터치로 쓰다듬어 보세요! 쫀득쫀득 탄성 가득 반응한다옹~
-          </p>
+  <main class="pt-[80px]">
+    <section class="py-16 md:py-24">
+      <div class="w-full max-w-[1100px] mx-auto px-6">
+        
+        <!-- 다크 보드 플레이그라운드 박스 -->
+        <div class="bg-[#1A1C1E] text-white rounded-[40px] px-6 py-16 md:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.18)] text-center max-w-[900px] mx-auto flex flex-col items-center gap-8">
           
-          <div class="interact-playground">
-            <!-- 옹이의 위트 있는 고양이 대사창 -->
-            <div class="status-bubble" id="statusBubble">
-              "지루할 땐 내 머리를 살포시 쓰다듬어 봐라옹! 쫀득하고 기분 좋은 하루가 될거다옹~"
-            </div>
-            
-            <!-- 실물 스티커 - 둥실둥실 및 리얼 물리 쓰다듬기 반응 최적화 -->
-            <div class="cat-sticker-frame" id="catSticker" onclick="triggerLove(event)" onmousemove="applyTilt(event)" onmouseleave="resetTilt()">
-              <!-- 쓰다듬는 손자국 오버레이 효과 효과 -->
-              <div class="hand-stroke-overlay" id="handOverlay"></div>
-              <img src="ChatGPT Image 2026년 7월 13일 오전 10_28_23.png" alt="동그란 눈 옹이 실물" onerror="fallbackImage(this, '😻', 'ChatGPT Image 2026년 7월 13일 오전 10_28_23.png 파일 필요')">
-            </div>
-            
-            <button class="interact-cat-button" onclick="triggerLove(event)">
-              🐾 옹이 머리 부드럽게 쓰다듬기
-            </button>
-            
-            <div class="love-counter">
-              옹이와의 친밀도/만족지수: <span id="loveCount" style="color: var(--color-pink-primary); font-weight: 900; font-size: 1.35rem;">0</span> 포인트
-            </div>
+          <div class="flex flex-col gap-3">
+            <h2 class="text-2.5xl md:text-4xl font-[900] tracking-tight leading-tight">
+              피로 타파! 옹이 쓰다듬기 힐링 스테이지 ✨
+            </h2>
+            <p class="text-white/60 text-sm md:text-base max-w-[550px] mx-auto leading-relaxed">
+              마우스나 터치로 고양이 <b>정수리 부근</b>을 정성껏 쓰다듬어 주면, 쫀득하게 탄성 복원하는 둥실둥실 힐링을 맛볼 수 있다냥!
+            </p>
           </div>
+
+          <!-- 옹이 만화풍 말풍선 -->
+          <div id="bubbleText" class="bg-white/10 border border-white/15 px-6 py-4 rounded-[18px] text-sm md:text-base font-bold text-white max-w-[420px] shadow-md transition-all duration-300 min-h-[56px] flex items-center justify-center">
+            "내 정수리를 살살 쓰다듬어 주라냥! 기분이 조아진다냥~"
+          </div>
+
+          <!-- 실물 스티커 - 둥실둥실 물리 작용 프레임 -->
+          <div id="catFrame" class="relative w-[240px] h-[340px] md:w-[270px] md:h-[380px] cursor-pointer select-none transition-transform duration-200 ease-out origin-bottom floating-active" onclick="petCat(event)" onmousemove="apply3DTilt(event)" onmouseleave="reset3DTilt()">
+            <!-- 쓰다듬는 순간 흘러가는 손가락 파동 데코레이터 -->
+            <div id="swipeLight" class="absolute top-[20%] left-[30%] w-[130px] h-[130px] bg-gradient-to-tr from-white/30 to-transparent rounded-full pointer-events-none opacity-0 z-10"></div>
+            
+            <img src="ChatGPT Image 2026년 7월 13일 오전 10_28_23.png" alt="완벽 누끼 옹이 실물" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.4)] pointer-events-none" onerror="fallbackImage(this, '😻', 'ChatGPT Image 2026년 7월 13일 오전 10_28_23.png 필요')">
+          </div>
+
+          <!-- 쓰다듬기 실행 버튼 -->
+          <button class="bg-[#FFB5B0] text-[#1A1C1E] font-[900] px-8 py-4 rounded-full shadow-lg shadow-[#FFB5B0]/15 hover:bg-white hover:scale-[1.05] transition-all duration-300 text-base md:text-lg flex items-center gap-2" onclick="petCat(event)">
+            🐾 머리 부드럽게 쓰다듬기 (클릭!)
+          </button>
+
+          <!-- 점수판 -->
+          <div class="text-white/70 text-sm md:text-base font-semibold">
+            옹이와의 친밀 지수: <span id="scoreText" class="text-[#FFB5B0] font-[900] text-2xl ml-1">0</span> 포인트
+          </div>
+
         </div>
+
       </div>
     </section>
   </main>
 
   <!-- 푸터 -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="index.html" class="footer-link">홈으로</a>
-        <a href="about.html" class="footer-link">소개</a>
-        <a href="gallery.html" class="footer-link">갤러리</a>
-        <a href="contact.html" class="footer-link">연락처</a>
+  <footer class="bg-[#1A1C1E] text-white/50 py-10 border-t border-white/5 text-center text-sm">
+    <div class="w-full max-w-[1100px] mx-auto px-6">
+      <div class="flex justify-center gap-6 mb-5">
+        <a href="index.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">홈</a>
+        <a href="about.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">소개</a>
+        <a href="gallery.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">갤러리</a>
+        <a href="contact.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">연락처</a>
       </div>
       <p>&copy; 2026 옹이 포트폴리오. All rights reserved. Designed with 💖 for SSAFY Friends.</p>
     </div>
   </footer>
 
   <script>
-    // 이미지 파일 로딩 실패 시 복구 플레이트 생성
-    function fallbackImage(imgElement, emoji, message) {
-      imgElement.style.display = 'none';
-      const container = imgElement.parentElement;
-      
-      const fallbackDiv = document.createElement('div');
-      fallbackDiv.className = 'img-fallback-placeholder';
-      fallbackDiv.innerHTML = `
-        <div style="font-size: 3rem; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); animation: gentleFloat 3s infinite ease-in-out;">${emoji}</div>
-        <div style="font-size: 0.82rem; font-weight: 750; color: var(--color-text-dark); line-height: 1.4; max-width: 90%;">
-          ${imgElement.getAttribute('alt')}<br>
-          <span style="font-size:0.75rem; color:var(--color-pink-deep); font-weight:700;">${message}</span>
-        </div>
+    // 이미지 파일 로딩 실패 대비 뷰
+    function fallbackImage(img, emoji, msg) {
+      img.style.display = 'none';
+      const container = img.parentElement;
+      const div = document.createElement('div');
+      div.className = "w-full h-full flex flex-col justify-center items-center bg-gradient-to-tr from-white/10 to-white/5 border border-white/10 rounded-[32px] p-6 text-center text-white/50";
+      div.innerHTML = `
+        <span class="text-5xl mb-3 animate-pulse">${emoji}</span>
+        <span class="text-xs text-[#FFB5B0] font-bold mt-1">${msg}</span>
       `;
-      container.appendChild(fallbackDiv);
+      container.appendChild(div);
     }
 
-    // ----------------- [ 쓰다듬기(Petting) 인터랙션 구현 ] -----------------
-    let lovePoints = 0;
-    const sticker = document.getElementById('catSticker');
-    const bubble = document.getElementById('statusBubble');
-    const countText = document.getElementById('loveCount');
-    const handOverlay = document.getElementById('handOverlay');
+    // ----------------- [ 쓰다듬기(Petting) 쫀득한 물리 작용 엔진 ] -----------------
+    let score = 0;
+    const catFrame = document.getElementById('catFrame');
+    const bubbleText = document.getElementById('bubbleText');
+    const scoreText = document.getElementById('scoreText');
+    const swipeLight = document.getElementById('swipeLight');
 
-    const catQuotes = [
-      "골골골골... 위에서 아래로 쓰다듬는 솜씨가 극락이구냥! 💖",
-      "너의 컴퓨터 컴파일 에러를 내가 다 삭혀줄게옹! 🔮",
-      "머리가 사르르 녹아내리는 기분이다옹! 너무 좋다냥... ✨",
-      "내 찬란한 에메랄드 보석 눈빛 기운을 너에게 듬뿍 보내주마! 😻",
-      "17년 묘생 연륜으로 장담하는데 넌 대성할 인재다옹! 👍",
-      "내 이마는 참 말랑말랑해서 만질수록 중독될 거다옹! 🌟",
-      "흥, 츤데레 냥이인 내가 이렇게까지 곁을 내주는 건 특별 서비스냥! 💕",
-      "손가락 닿는 촉감이 아주 부드럽고 환상적이구냥 🐾"
+    const meowReplies = [
+      "골골골골... 위에서 아래로 쓰다듬는 솜씨가 대단하시구냥! 💖",
+      "너의 컴퓨터 컴파일 에러를 내가 다 녹여주겠당! 🔮",
+      "머리가 사르르 녹아내리는 기분냥... 너무 좋다냥! ✨",
+      "내 우아한 녹색 눈빛을 너에게 듬뿍 보내주마! 😻",
+      "17년 묘생 장담하는데 너는 올해 무조건 대박이 날 인재다옹! 👍",
+      "말랑말랑 촉촉 정수리 쓰다듬기, 무한 반복 허용하겠다옹! 🌟",
+      "나를 이렇게 기분 좋게 만들다니, 특급 서비스를 선사하마! 💕",
+      "손가락 닿는 솜씨가 아주 프로페셔널하구냥 🐾"
     ];
 
-    const emojis = ["💖", "🐾", "⭐", "🎉", "✨", "💚", "😻", "🎈", "🍭"];
+    const particles = ["💖", "🐾", "⭐", "🎉", "✨", "❤️", "😻", "🎈"];
 
-    // 마우스 움직임에 따른 스티커 3D 각도 반응 효과
-    function applyTilt(e) {
-      const rect = sticker.getBoundingClientRect();
+    // 마우스의 미세 방향에 반응하는 3D 각도 기울임 효과
+    function apply3DTilt(e) {
+      const rect = catFrame.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
       
-      sticker.style.animation = 'none'; // 3D 틸트 시 흔들림 애니메이션 일시 정지
-      sticker.style.transform = `scale(1.04) rotateX(${-y / 15}deg) rotateY(${x / 15}deg) translateY(-4px)`;
+      catFrame.style.animation = 'none'; // 틸트 작동 시 일반 흔들림은 일시 일시정지
+      catFrame.style.transform = `scale(1.05) rotateX(${-y / 12}deg) rotateY(${x / 12}deg) translateY(-3px)`;
     }
 
-    function resetTilt() {
-      sticker.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      sticker.style.animation = 'gentleFloat 4s infinite ease-in-out';
+    function reset3DTilt() {
+      catFrame.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      catFrame.style.animation = 'gentleFloat 4.5s infinite ease-in-out';
     }
 
-    // 머리 쓰다듬기 물리 모션 작동
-    function triggerLove(event) {
-      if (event) {
-        event.stopPropagation();
-      }
+    // 정수리를 정말 쓰다듬는 듯한 쫀득한 모션 실행
+    function petCat(e) {
+      if (e) e.stopPropagation();
 
-      lovePoints++;
-      countText.textContent = lovePoints;
+      score++;
+      scoreText.textContent = score;
 
-      // 무작위 옹이 감성 멘트 출력
-      const randomIndex = Math.floor(Math.random() * catQuotes.length);
-      bubble.textContent = catQuotes[randomIndex];
+      // 무작위 고양이 멘트 전송
+      bubbleText.textContent = meowReplies[Math.floor(Math.random() * meowReplies.length)];
 
-      // 탄성 복원 찌그러짐 물리 효과 트리거
-      sticker.classList.remove('bounce-action');
-      void sticker.offsetWidth; // 브라우저 Reflow 강제 유도해 다시 렌더링
-      sticker.classList.add('bounce-action');
+      // 쫀득한 탄성 찌그러짐 애니메이션 클래스 할당
+      catFrame.classList.remove('squish-action');
+      void catFrame.offsetWidth; // 브라우저 플로우 강제 리셋 트리거
+      catFrame.classList.add('squish-action');
 
-      // 이마 가로지르는 불빛 연출 가동
-      handOverlay.classList.remove('hand-stroke-active');
-      void handOverlay.offsetWidth;
-      handOverlay.classList.add('hand-stroke-active');
+      // 머리를 가로지르는 불빛 연출 가동
+      swipeLight.classList.remove('swipe-active');
+      void swipeLight.offsetWidth;
+      swipeLight.add = swipeLight.classList.add('swipe-active');
 
-      // 클릭한 마우스 좌표나 머리맡 부위 주변에 귀여운 하트 파티클들 뿜기
-      const rect = sticker.getBoundingClientRect();
-      const originX = event && event.clientX ? event.clientX : (rect.left + rect.width / 2);
-      const originY = event && event.clientY ? event.clientY : (rect.top + rect.height / 3);
+      // 클릭한 마우스 포인터 혹은 머리 부위 중심에 수많은 하트/발바닥 파티클 폭탄 방출
+      const rect = catFrame.getBoundingClientRect();
+      const originX = e && e.clientX ? e.clientX : (rect.left + rect.width / 2);
+      const originY = e && e.clientY ? e.clientY : (rect.top + rect.height / 3);
 
       for (let i = 0; i < 7; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'effect-particle';
-        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        
-        const angle = -Math.PI / 4 - (Math.random() * Math.PI / 2); // 윗방향 방사
-        const distance = 90 + Math.random() * 90;
+        const heart = document.createElement('div');
+        heart.className = 'particle-heart';
+        heart.textContent = particles[Math.floor(Math.random() * particles.length)];
+
+        // 방사 형태 윗방향 벡터 연산
+        const angle = -Math.PI / 4 - (Math.random() * Math.PI / 2);
+        const distance = 80 + Math.random() * 80;
         const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance; 
+        const ty = Math.sin(angle) * distance;
         const rot = (Math.random() * 360) + 'deg';
 
-        particle.style.left = `${originX}px`;
-        particle.style.top = `${originY}px`;
-        particle.style.setProperty('--tx', `${tx}px`);
-        particle.style.setProperty('--ty', `${ty}px`);
-        particle.style.setProperty('--rot', rot);
+        heart.style.left = `${originX}px`;
+        heart.style.top = `${originY}px`;
+        heart.style.setProperty('--tx', `${tx}px`);
+        heart.style.setProperty('--ty', `${ty}px`);
+        heart.style.setProperty('--rot', rot);
 
-        document.body.appendChild(particle);
+        document.body.appendChild(heart);
 
-        // 연출 완료 후 파괴
         setTimeout(() => {
-          particle.remove();
+          heart.remove();
         }, 1000);
       }
     }

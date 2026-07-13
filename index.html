@@ -4,432 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>옹이의 포트폴리오 - 홈 🐾</title>
+  <!-- Tailwind CSS CDN 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --color-black: #1A1C1E;       /* 부드럽고 따뜻한 챠콜 블랙 */
-      --color-white: #FFFFFF;
-      --color-light-gray: #F8F9FA;  /* 차분한 오프화이트 */
-      --color-pink-primary: #FFB5B0;/* 옹이의 사랑스러운 핑크 코 & 젤리 색상 */
-      --color-pink-soft: #FFF2F3;   /* 로즈 워터 우유빛 */
-      --color-pink-deep: #FF6B8B;   /* 활기를 더하는 딥 핑크 */
-      --color-green-eye: #52A36D;   /* 사진 속 옹이의 실제 보석 에메랄드 눈빛 */
-      --color-text-dark: #2B2D31;
-      --color-text-light: #70757F;
-      
-      --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --shadow-soft: 0 15px 40px rgba(26, 28, 30, 0.05);
-      --shadow-hover: 0 20px 40px rgba(255, 181, 176, 0.35);
-    }
-
-    /* 초기화 및 기본 스타일 */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      color: var(--color-text-dark);
-      background-color: var(--color-light-gray);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 헤더 네비게이션 고정 */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 181, 176, 0.15);
-      z-index: 1000;
-      transition: var(--transition-smooth);
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 850;
-      color: var(--color-black);
-    }
-
-    .logo-paw {
-      color: var(--color-pink-primary);
-      display: inline-block;
-      animation: gentleFloat 3s infinite ease-in-out;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .nav-item {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--color-text-light);
-      position: relative;
-      padding: 8px 0;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover {
-      color: var(--color-black);
-    }
-
-    /* 현재 활성화된 페이지 하이라이트 스타일 */
-    .nav-item.active {
-      color: var(--color-pink-deep);
-      font-weight: 850;
-    }
-
-    .nav-item::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%) scaleX(0);
-      width: 100%;
-      height: 3px;
-      background-color: var(--color-pink-primary);
-      border-radius: 2px;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover::after,
-    .nav-item.active::after {
-      transform: translateX(-50%) scaleX(1);
-    }
-
-    .nav-item.active::after {
-      background-color: var(--color-pink-deep);
-    }
-
-    /* 둥실둥실 애니메이션 */
+    /* 커스텀 둥실둥실 애니메이션 */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(0.5deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
     }
-
-    /* 메인 컨텐츠 영역 공통 마진 */
-    main {
-      padding-top: 80px;
-      min-height: calc(100vh - 80px);
-    }
-
-    /* 히어로 섹션 전용 스타일 */
-    .hero-section {
-      min-height: calc(100vh - 80px);
-      display: flex;
-      align-items: center;
-      background: radial-gradient(circle at 80% 20%, var(--color-pink-soft) 0%, rgba(255, 255, 255, 0) 60%), var(--color-light-gray);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    .hero-text {
-      opacity: 0;
-      transform: translateY(30px);
-      animation: popUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes popUp {
-      0% { opacity: 0; transform: translateY(40px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--color-white);
-      border: 1.5px solid var(--color-pink-primary);
-      color: var(--color-text-dark);
-      padding: 8px 18px;
-      border-radius: 50px;
-      font-size: 0.92rem;
-      font-weight: 750;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .hero-title {
-      font-size: 3.3rem;
-      font-weight: 900;
-      line-height: 1.25;
-      color: var(--color-black);
-      margin-bottom: 24px;
-      letter-spacing: -1px;
-    }
-
-    .hero-title span {
-      color: var(--color-pink-deep);
-    }
-
-    .hero-desc {
-      font-size: 1.15rem;
-      color: var(--color-text-light);
-      margin-bottom: 40px;
-      line-height: 1.85;
-      word-break: keep-all;
-    }
-
-    .cta-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background-color: var(--color-black);
-      color: var(--color-white);
-      padding: 18px 38px;
-      border-radius: 20px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
-      transition: var(--transition-smooth);
-    }
-
-    .cta-button:hover {
-      background-color: var(--color-pink-deep);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      opacity: 0;
-      transform: scale(0.92);
-      animation: popUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-    }
-
-    /* 캐릭터 프레임 스타일 */
-    .cat-avatar-container {
-      width: 340px;
-      height: 340px;
-      background-color: var(--color-white);
-      border-radius: 50%;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 8px solid var(--color-pink-soft);
+    .animate-gentle {
       animation: gentleFloat 4s infinite ease-in-out;
-      overflow: hidden;
-      position: relative;
-      transition: var(--transition-bounce);
-    }
-
-    .cat-avatar-container:hover {
-      transform: scale(1.05) rotate(2deg);
-      border-color: var(--color-pink-primary);
-    }
-
-    .cat-avatar-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* 이미지 깨짐 대비 대체 플레이트 */
-    .img-fallback-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, var(--color-pink-soft) 0%, var(--color-white) 100%);
-      border-radius: 28px;
-      color: var(--color-text-dark);
-      padding: 20px;
-    }
-
-    /* 푸터 스타일 */
-    footer {
-      background-color: var(--color-black);
-      color: rgba(255, 255, 255, 0.5);
-      padding: 44px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .footer-link {
-      color: rgba(255, 255, 255, 0.7);
-      font-weight: 600;
-      transition: var(--transition-smooth);
-    }
-
-    .footer-link:hover {
-      color: var(--color-pink-primary);
-    }
-
-    /* 반응형 최적화 */
-    @media (max-width: 992px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-      }
-      .hero-visual {
-        order: -1; /* 모바일에서 사진이 위로 오도록 */
-      }
-      .badge {
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .hero-title {
-        font-size: 2.5rem;
-      }
-      header {
-        height: 70px;
-      }
-      .logo {
-        font-size: 1.1rem;
-        gap: 6px;
-      }
-      .nav-links {
-        gap: 16px;
-      }
-      .nav-item {
-        font-size: 0.9rem;
-      }
-      .cat-avatar-container {
-        width: 270px;
-        height: 270px;
-      }
     }
   </style>
 </head>
-<body>
+<body class="bg-[#F8F9FA] text-[#2B2D31] font-sans overflow-x-hidden">
 
   <!-- 상단 네비게이션 헤더 (고정) -->
-  <header>
-    <div class="container header-content">
-      <a href="index.html" class="logo">
-        <span class="logo-paw">🐾</span> 옹이 포트폴리오
+  <header class="fixed top-0 left-0 w-full h-[80px] bg-white/85 backdrop-blur-md border-b border-[#FFB5B0]/15 z-[1000] transition-all duration-300">
+    <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
+      <a href="index.html" class="flex items-center gap-2 md:gap-2.5 text-[1.1rem] md:text-[1.25rem] font-[850] text-[#1A1C1E]">
+        <span class="text-[#FF6B8B] inline-block animate-gentle">🐾</span> 옹이 포트폴리오
       </a>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item active">홈</a>
-        <a href="about.html" class="nav-item">소개</a>
-        <a href="gallery.html" class="nav-item">갤러리</a>
-        <a href="contact.html" class="nav-item">연락처</a>
+      <nav class="flex gap-4 md:gap-[28px]">
+        <!-- '홈' 활성화 표시 (Active) -->
+        <a href="index.html" class="text-[0.9rem] md:text-[0.98rem] font-[850] text-[#FF6B8B] relative py-2 transition-all duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-100 after:w-full after:h-[3px] after:bg-[#FF6B8B] after:rounded-[2px] after:transition-all after:duration-300">홈</a>
+        <!-- 다른 메뉴들 비활성화 표시 (Hover 시 밑줄) -->
+        <a href="about.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">소개</a>
+        <a href="gallery.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">갤러리</a>
+        <a href="contact.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">연락처</a>
       </nav>
     </div>
   </header>
 
   <!-- 메인 홈 섹션 -->
-  <main>
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="badge">
-            <span>🎓</span> 대학 입학을 고대하는 예비 학사 냥이
-          </div>
-          <h1 class="hero-title">
-            반갑다옹!<br>
-            매력 만점 <span>옹이</span>라옹.
-          </h1>
-          <p class="hero-desc">
-            17년 차 기품 있는 묘생 연륜을 자랑하는 정통 턱시도 고양이예요! SSAFY 개발자 동료 여러분이 지칠 때 조용히 다가가 기분 좋은 힐링 에너지를 불어넣어 주는 가장 완벽하고 든든한 메이트가 될게요.
-          </p>
-          <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: inherit;">
-            <a href="about.html" class="cta-button">
-              <span>옹이 알아보기</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="contact.html" class="cta-button" style="background-color: var(--color-white); color: var(--color-black); border: 2px solid var(--color-black);">
-              <span>쓰다듬어 주기 🐾</span>
-            </a>
-          </div>
+  <main class="pt-[80px]">
+    <section class="min-h-[calc(100vh-80px)] flex flex-col justify-center items-center px-6 py-12 md:py-20">
+      <div class="w-full max-w-[850px] text-center flex flex-col items-center gap-8">
+        
+        <!-- 귀여운 옹이 일러스트 메인 프레임 -->
+        <div class="relative w-[280px] h-[280px] md:w-[320px] md:h-[320px] rounded-[50px] overflow-hidden bg-white shadow-lg border-4 border-[#FFF2F3] flex justify-center items-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl">
+          <img src="ChatGPT Image 2026년 7월 13일 오전 10_22_13.png" alt="학사모 쓴 옹이 일러스트" class="w-full h-full object-cover" onerror="fallbackImage(this)">
         </div>
 
-        <!-- 옹이 귀여운 캐릭터 (ChatGPT Image 2026년 7월 13일 오전 10_22_13.png) -->
-        <div class="hero-visual">
-          <div class="cat-avatar-container">
-            <img src="ChatGPT Image 2026년 7월 13일 오전 10_22_13.png" alt="귀여운 옹이 캐릭터 일러스트" onerror="fallbackImage(this, '🐱', 'ChatGPT Image 2026년 7월 13일 오전 10_22_13.png 파일 필요')">
-          </div>
+        <!-- 텍스트 영역 -->
+        <div class="flex flex-col gap-3">
+          <span class="inline-block bg-[#FFF2F3] text-[#FF6B8B] font-extrabold px-5 py-2 rounded-full text-sm md:text-base tracking-wide shadow-sm">
+            🎓 SSAFY 동료들을 위한 힐링 메신저
+          </span>
+          <h1 class="text-3xl md:text-5xl font-[900] text-[#1A1C1E] tracking-tight leading-tight mt-2">
+            대학 입학을 고대하는 <br class="md:hidden">턱시도 고양이, <span class="text-[#FF6B8B]">옹이</span>다옹!
+          </h1>
+          <p class="text-[0.95rem] md:text-lg text-[#70757F] font-medium max-w-[580px] mx-auto mt-2 leading-relaxed">
+            안녕냥! 올해 17살이 된 늠름한 장수 고양이 옹이올시다. SSAFY 우리 반 동료들의 지친 하루에 말랑한 에너지를 가득 불어넣어 주겠다옹!
+          </p>
         </div>
+
+        <!-- CTA 버튼 -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full justify-center mt-2">
+          <a href="about.html" class="bg-[#1A1C1E] text-white font-extrabold px-8 py-4 rounded-full shadow-lg hover:bg-[#FF6B8B] hover:shadow-[#FFB5B0]/40 transition-all duration-300 text-[1.05rem] flex items-center justify-center gap-2">
+            옹이 더 알아보기 🐾
+          </a>
+          <a href="contact.html" class="bg-white text-[#1A1C1E] border-2 border-[#1A1C1E]/10 font-bold px-8 py-4 rounded-full hover:bg-[#FFF2F3] hover:border-[#FFB5B0] transition-all duration-300 text-[1.05rem] flex items-center justify-center">
+            실물 쓰다듬어보기 💕
+          </a>
+        </div>
+
       </div>
     </section>
   </main>
 
   <!-- 푸터 -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="index.html" class="footer-link">홈으로</a>
-        <a href="about.html" class="footer-link">소개</a>
-        <a href="gallery.html" class="footer-link">갤러리</a>
-        <a href="contact.html" class="footer-link">연락처</a>
+  <footer class="bg-[#1A1C1E] text-white/50 py-10 border-t border-white/5 text-center text-sm">
+    <div class="w-full max-w-[1100px] mx-auto px-6">
+      <div class="flex justify-center gap-6 mb-5">
+        <a href="index.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">홈</a>
+        <a href="about.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">소개</a>
+        <a href="gallery.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">갤러리</a>
+        <a href="contact.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">연락처</a>
       </div>
       <p>&copy; 2026 옹이 포트폴리오. All rights reserved. Designed with 💖 for SSAFY Friends.</p>
     </div>
   </footer>
 
   <script>
-    // 이미지 파일 누락 시 대체 비주얼을 그려주는 복구 스크립트
-    function fallbackImage(imgElement, emoji, message) {
-      imgElement.style.display = 'none';
-      const container = imgElement.parentElement;
-      
-      const fallbackDiv = document.createElement('div');
-      fallbackDiv.className = 'img-fallback-placeholder';
-      fallbackDiv.innerHTML = `
-        <div style="font-size: 3rem; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); animation: gentleFloat 3s infinite ease-in-out;">${emoji}</div>
-        <div style="font-size: 0.82rem; font-weight: 750; color: var(--color-text-dark); line-height: 1.4; max-width: 90%;">
-          ${imgElement.getAttribute('alt')}<br>
-          <span style="font-size:0.75rem; color:var(--color-pink-deep); font-weight:700;">${message}</span>
-        </div>
+    // 이미지 로딩 실패 시 표시할 대안 레이아웃
+    function fallbackImage(img) {
+      img.style.display = 'none';
+      const div = document.createElement('div');
+      div.className = "w-full h-full flex flex-col justify-center items-center bg-gradient-to-tr from-[#FFF2F3] to-white p-6 text-center";
+      div.innerHTML = `
+        <span class="text-5xl mb-3 animate-pulse">🎓</span>
+        <p class="text-[#1A1C1E] font-extrabold text-sm">일러스트 이미지 필요</p>
+        <span class="text-xs text-[#FF6B8B] mt-1 font-bold">ChatGPT Image 2026년 7월 13일 오전 10_22_13.png</span>
       `;
-      container.appendChild(fallbackDiv);
+      img.parentElement.appendChild(div);
     }
   </script>
 </body>

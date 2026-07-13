@@ -4,425 +4,108 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>옹이의 포트폴리오 - 소개 🐾</title>
+  <!-- Tailwind CSS CDN 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --color-black: #1A1C1E;
-      --color-white: #FFFFFF;
-      --color-light-gray: #F8F9FA;
-      --color-pink-primary: #FFB5B0;
-      --color-pink-soft: #FFF2F3;
-      --color-pink-deep: #FF6B8B;
-      --color-text-dark: #2B2D31;
-      --color-text-light: #70757F;
-      
-      --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --shadow-soft: 0 15px 40px rgba(26, 28, 30, 0.05);
-      --shadow-hover: 0 20px 40px rgba(255, 181, 176, 0.35);
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      color: var(--color-text-dark);
-      background-color: var(--color-light-gray);
-    }
-
-    body {
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 헤더 네비게이션 고정 */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 181, 176, 0.15);
-      z-index: 1000;
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 850;
-      color: var(--color-black);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .nav-item {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--color-text-light);
-      position: relative;
-      padding: 8px 0;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover {
-      color: var(--color-black);
-    }
-
-    /* 현재 활성화된 페이지 하이라이트 스타일 (소개 active) */
-    .nav-item.active {
-      color: var(--color-pink-deep);
-      font-weight: 850;
-    }
-
-    .nav-item::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%) scaleX(0);
-      width: 100%;
-      height: 3px;
-      background-color: var(--color-pink-primary);
-      border-radius: 2px;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover::after,
-    .nav-item.active::after {
-      transform: translateX(-50%) scaleX(1);
-    }
-
-    .nav-item.active::after {
-      background-color: var(--color-pink-deep);
-    }
-
-    main {
-      padding-top: 80px;
-    }
-
-    /* 소개 섹션 전용 스타일 */
-    .about-section {
-      padding: 80px 0;
-      background-color: var(--color-white);
-    }
-
-    .section-title {
-      font-size: 2.3rem;
-      font-weight: 850;
-      text-align: center;
-      margin-bottom: 16px;
-      color: var(--color-black);
-      letter-spacing: -0.5px;
-    }
-
-    .section-title span {
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-title span::after {
-      content: '';
-      position: absolute;
-      bottom: 4px;
-      left: 0;
-      width: 100%;
-      height: 14px;
-      background-color: var(--color-pink-soft);
-      z-index: -1;
-      border-radius: 4px;
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--color-text-light);
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 60px auto;
-      line-height: 1.7;
-    }
-
-    .about-card {
-      background-color: var(--color-light-gray);
-      border-radius: 36px;
-      padding: 56px;
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      align-items: center;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .about-content h3 {
-      font-size: 1.9rem;
-      margin-bottom: 20px;
-      font-weight: 850;
-      letter-spacing: -0.5px;
-      text-align: center;
-    }
-
-    .about-content p {
-      color: var(--color-text-light);
-      font-size: 1.05rem;
-      line-height: 1.85;
-      margin-bottom: 18px;
-      word-break: keep-all;
-    }
-
-    /* 핵심 강점 카드 영역 (데스크톱 3열, 모바일 세로 적재) */
-    .strengths-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-      margin-top: 50px;
-    }
-
-    .strength-card {
-      background-color: var(--color-white);
-      border-radius: 28px;
-      padding: 44px 34px;
-      box-shadow: var(--shadow-soft);
-      transition: var(--transition-bounce);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      border: 2px solid transparent;
-    }
-
-    .strength-card:hover {
-      transform: translateY(-12px);
-      border-color: var(--color-pink-primary);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .strength-icon-box {
-      width: 76px;
-      height: 76px;
-      border-radius: 22px;
-      background-color: var(--color-pink-soft);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 26px;
-      font-size: 2rem;
-      transition: var(--transition-bounce);
-    }
-
-    .strength-card:hover .strength-icon-box {
-      transform: scale(1.15) rotate(6deg);
-      background-color: var(--color-pink-primary);
-    }
-
-    .strength-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-      color: var(--color-black);
-    }
-
-    .strength-desc {
-      color: var(--color-text-light);
-      font-size: 0.98rem;
-      line-height: 1.75;
-      word-break: keep-all;
-    }
-
-    /* 다음 페이지 유도 섹션 */
-    .next-page-cta {
-      text-align: center;
-      padding: 60px 0 100px 0;
-      background-color: var(--color-white);
-    }
-
-    .cta-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background-color: var(--color-black);
-      color: var(--color-white);
-      padding: 16px 36px;
-      border-radius: 50px;
-      font-weight: 700;
-      transition: var(--transition-smooth);
-    }
-
-    .cta-link-btn:hover {
-      background-color: var(--color-pink-deep);
-      transform: scale(1.03);
-    }
-
-    /* 푸터 스타일 */
-    footer {
-      background-color: var(--color-black);
-      color: rgba(255, 255, 255, 0.5);
-      padding: 44px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .footer-link {
-      color: rgba(255, 255, 255, 0.7);
-      font-weight: 600;
-      transition: var(--transition-smooth);
-    }
-
-    .footer-link:hover {
-      color: var(--color-pink-primary);
-    }
-
-    /* 모바일 반응형 강점 카드 쌓기 */
-    @media (max-width: 992px) {
-      .strengths-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .about-card {
-        padding: 44px 28px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .strengths-grid {
-        grid-template-columns: 1fr; /* 모바일에서 3대 강점 카드가 세로 적재 */
-      }
-      header {
-        height: 70px;
-      }
-      .logo {
-        font-size: 1.1rem;
-      }
-      .nav-links {
-        gap: 16px;
-      }
-      .nav-item {
-        font-size: 0.9rem;
-      }
+    .animate-gentle {
+      animation: gentleFloat 4s infinite ease-in-out;
     }
   </style>
 </head>
-<body>
+<body class="bg-[#F8F9FA] text-[#2B2D31] font-sans overflow-x-hidden">
 
   <!-- 상단 네비게이션 헤더 (고정) -->
-  <header>
-    <div class="container header-content">
-      <a href="index.html" class="logo">
-        <span style="color: var(--color-pink-primary);">🐾</span> 옹이 포트폴리오
+  <header class="fixed top-0 left-0 w-full h-[80px] bg-white/85 backdrop-blur-md border-b border-[#FFB5B0]/15 z-[1000] transition-all duration-300">
+    <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
+      <a href="index.html" class="flex items-center gap-2 md:gap-2.5 text-[1.1rem] md:text-[1.25rem] font-[850] text-[#1A1C1E]">
+        <span class="text-[#FF6B8B] inline-block animate-gentle">🐾</span> 옹이 포트폴리오
       </a>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item">홈</a>
-        <a href="about.html" class="nav-item active">소개</a>
-        <a href="gallery.html" class="nav-item">갤러리</a>
-        <a href="contact.html" class="nav-item">연락처</a>
+      <nav class="flex gap-4 md:gap-[28px]">
+        <a href="index.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">홈</a>
+        <!-- '소개' 활성화 표시 (Active) -->
+        <a href="about.html" class="text-[0.9rem] md:text-[0.98rem] font-[850] text-[#FF6B8B] relative py-2 transition-all duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-100 after:w-full after:h-[3px] after:bg-[#FF6B8B] after:rounded-[2px] after:transition-all after:duration-300">소개</a>
+        <a href="gallery.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">갤러리</a>
+        <a href="contact.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">연락처</a>
       </nav>
     </div>
   </header>
 
   <!-- 메인 소개 섹션 -->
-  <main>
-    <section class="about-section">
-      <div class="container">
-        <h2 class="section-title">옹이를 소개합니다 <span>About</span></h2>
-        <p class="section-subtitle">품격 넘치는 17세 묘르신의 따스한 이야기</p>
+  <main class="pt-[80px]">
+    <section class="py-16 md:py-24">
+      <div class="w-full max-w-[1100px] mx-auto px-6">
         
-        <div class="about-card">
-          <div class="about-content">
-            <h3>"교감할 줄 아는 기품 있는 동반자"</h3>
-            <p>
-              저는 아무에게나 쉽게 마음을 열지 않지만, 한 번 내 사람이라고 생각하면 묵묵히 곁을 머물러주는 은근한 따스함을 가지고 태어났습니다. 
-            </p>
-            <p>
-              지치고 막막한 알고리즘 풀이 시간, 과제와 프로젝트에 지친 SSAFY 우리 반 친구들에게 무음의 고요한 응원과 솜방망이 같은 뽀송함을 아낌없이 전달할게요.
-            </p>
-          </div>
+        <!-- 타이틀 -->
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4.5xl font-[900] text-[#1A1C1E] tracking-tight mb-4">
+            옹이의 매력 탐구조사 <span class="relative inline-block"><span class="relative z-10 text-[#FF6B8B]">About</span><span class="absolute bottom-1 left-0 w-full h-[12px] bg-[#FFF2F3] z-0"></span></span>
+          </h2>
+          <p class="text-[#70757F] text-base md:text-lg max-w-[550px] mx-auto font-medium">
+            품격과 여유가 넘쳐 흐르는 고학력 묘르신의 시그니처 3대 무기!
+          </p>
         </div>
 
-        <!-- 핵심 강점 카드 영역 -->
-        <div class="strengths-grid">
-          <div class="strength-card">
-            <div class="strength-icon-box">🥰</div>
-            <h3 class="strength-title">극대화된 귀여움</h3>
-            <p class="strength-desc">
-              에메랄드 녹색 보석을 박아넣은 눈망울과 오밀조밀한 핑크 코, 흰 양말을 곱게 신은 찹쌀떡 앞발의 황홀한 콤보!
+        <!-- 3대 강점 카드 영역 (데스크톱 3열 / 모바일 1열 자동정렬) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- 카드 1: 귀여움 -->
+          <div class="bg-white rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.04)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.25)] transition-all duration-500 text-center flex flex-col items-center">
+            <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] flex justify-center items-center text-4xl mb-6 transition-all duration-300">
+              🥰
+            </div>
+            <h3 class="text-xl font-[850] text-[#1A1C1E] mb-4">극대화된 귀여움</h3>
+            <p class="text-[#70757F] text-[0.95rem] leading-relaxed break-keep">
+              초롱초롱 투명한 보석 눈동자와 동그란 찐빵 볼살, 수줍은 분홍색 코가 합작한 독보적 비주얼로 보기만 해도 피로가 사르르 녹아내린다냥!
             </p>
           </div>
 
-          <div class="strength-card">
-            <div class="strength-icon-box">💌</div>
-            <h3 class="strength-title">츤데레식 애정표현</h3>
-            <p class="strength-desc">
-              부담스럽게 치대지 않아요. 먼 발치서 당신을 그윽하게 바라보며 꼬리를 살짝 파르르 떠는 것, 그것이 옹이식 최고의 진심입니다.
+          <!-- 카드 2: 츤데레 애정표현 -->
+          <div class="bg-white rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.04)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.25)] transition-all duration-500 text-center flex flex-col items-center">
+            <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] flex justify-center items-center text-4xl mb-6 transition-all duration-300">
+              💌
+            </div>
+            <h3 class="text-xl font-[850] text-[#1A1C1E] mb-4">은근한 츤데레 매력</h3>
+            <p class="text-[#70757F] text-[0.95rem] leading-relaxed break-keep">
+              시도 때도 없이 무작정 치대지 않는다옹. 먼 발치서 당신을 그윽하게 수호해 주는 듬직하고 조용한 깊은 진심의 우주급 서포팅!
             </p>
           </div>
 
-          <div class="strength-card">
-            <div class="strength-icon-box">🐢</div>
-            <h3 class="strength-title">17년 축적된 묘생 연륜</h3>
-            <p class="strength-desc">
-              세상의 풍파를 모두 겪어낸 지혜로운 고양이답게, 어떠한 컴파일 에러가 터져도 당황하지 않는 듬직한 평정심을 선물합니다.
+          <!-- 카드 3: 장수 고양이 -->
+          <div class="bg-white rounded-[32px] p-8 shadow-[0_15px_40px_rgba(26,28,30,0.04)] border-2 border-transparent hover:border-[#FFB5B0] hover:scale-[1.04] hover:shadow-[0_20px_40px_rgba(255,181,176,0.25)] transition-all duration-500 text-center flex flex-col items-center">
+            <div class="w-20 h-20 rounded-2xl bg-[#FFF2F3] flex justify-center items-center text-4xl mb-6 transition-all duration-300">
+              🐢
+            </div>
+            <h3 class="text-xl font-[850] text-[#1A1C1E] mb-4">17살의 지혜로운 장수묘</h3>
+            <p class="text-[#70757F] text-[0.95rem] leading-relaxed break-keep">
+              산전수전 다 겪어낸 지혜와 넉살 좋은 여유로움으로 가득 찬 든든함! 복잡한 코드나 어려운 고충 속에서도 언제나 한 줄기 평화를 전해준다옹.
             </p>
           </div>
+
         </div>
-      </div>
-    </section>
 
-    <!-- 다음 페이지 유도 영역 -->
-    <section class="next-page-cta">
-      <div class="container">
-        <a href="gallery.html" class="cta-link-btn">
-          <span>옹이의 실물 자랑 보러가기 📸</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <!-- 다음 페이지 이동 CTA 바 -->
+        <div class="text-center mt-16">
+          <a href="gallery.html" class="inline-flex items-center gap-3 bg-[#1A1C1E] text-white font-extrabold px-8 py-4 rounded-full shadow-lg hover:bg-[#FF6B8B] hover:shadow-[#FFB5B0]/40 transition-all duration-300 text-[1.05rem]">
+            실물 갤러리 보러 가기 📸
+          </a>
+        </div>
+
       </div>
     </section>
   </main>
 
   <!-- 푸터 -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="index.html" class="footer-link">홈으로</a>
-        <a href="about.html" class="footer-link">소개</a>
-        <a href="gallery.html" class="footer-link">갤러리</a>
-        <a href="contact.html" class="footer-link">연락처</a>
+  <footer class="bg-[#1A1C1E] text-white/50 py-10 border-t border-white/5 text-center text-sm">
+    <div class="w-full max-w-[1100px] mx-auto px-6">
+      <div class="flex justify-center gap-6 mb-5">
+        <a href="index.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">홈</a>
+        <a href="about.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">소개</a>
+        <a href="gallery.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">갤러리</a>
+        <a href="contact.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">연락처</a>
       </div>
       <p>&copy; 2026 옹이 포트폴리오. All rights reserved. Designed with 💖 for SSAFY Friends.</p>
     </div>

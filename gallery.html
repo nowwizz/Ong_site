@@ -4,424 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>옹이의 포트폴리오 - 갤러리 🐾</title>
+  <!-- Tailwind CSS CDN 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --color-black: #1A1C1E;
-      --color-white: #FFFFFF;
-      --color-light-gray: #F8F9FA;
-      --color-pink-primary: #FFB5B0;
-      --color-pink-soft: #FFF2F3;
-      --color-pink-deep: #FF6B8B;
-      --color-text-dark: #2B2D31;
-      --color-text-light: #70757F;
-      
-      --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --shadow-soft: 0 15px 40px rgba(26, 28, 30, 0.05);
-      --shadow-hover: 0 20px 40px rgba(255, 181, 176, 0.35);
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      color: var(--color-text-dark);
-      background-color: var(--color-light-gray);
-    }
-
-    body {
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 헤더 네비게이션 고정 */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 80px;
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 181, 176, 0.15);
-      z-index: 1000;
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 850;
-      color: var(--color-black);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .nav-item {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--color-text-light);
-      position: relative;
-      padding: 8px 0;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover {
-      color: var(--color-black);
-    }
-
-    /* 현재 활성화된 페이지 하이라이트 스타일 (갤러리 active) */
-    .nav-item.active {
-      color: var(--color-pink-deep);
-      font-weight: 850;
-    }
-
-    .nav-item::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%) scaleX(0);
-      width: 100%;
-      height: 3px;
-      background-color: var(--color-pink-primary);
-      border-radius: 2px;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-item:hover::after,
-    .nav-item.active::after {
-      transform: translateX(-50%) scaleX(1);
-    }
-
-    .nav-item.active::after {
-      background-color: var(--color-pink-deep);
-    }
-
-    main {
-      padding-top: 80px;
-    }
-
-    /* 갤러리 섹션 전용 스타일 */
-    .gallery-view-section {
-      padding: 80px 0;
-      background-color: var(--color-white);
-      min-height: calc(100vh - 80px);
-    }
-
-    .section-title {
-      font-size: 2.3rem;
-      font-weight: 850;
-      text-align: center;
-      margin-bottom: 16px;
-      color: var(--color-black);
-      letter-spacing: -0.5px;
-    }
-
-    .section-title span {
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-title span::after {
-      content: '';
-      position: absolute;
-      bottom: 4px;
-      left: 0;
-      width: 100%;
-      height: 14px;
-      background-color: var(--color-pink-soft);
-      z-index: -1;
-      border-radius: 4px;
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--color-text-light);
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 60px auto;
-      line-height: 1.7;
-    }
-
-    /* 감성 폴라로이드 사진첩 구조 */
-    .polaroid-gallery {
-      position: relative;
-      width: 100%;
-      height: 520px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-top: 40px;
-    }
-
-    .polaroid-item {
-      position: absolute;
-      background-color: var(--color-white);
-      padding: 16px 16px 44px 16px;
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-      width: 250px;
-      transition: var(--transition-bounce);
-      cursor: pointer;
-    }
-
-    .polaroid-item img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 6px;
-      background-color: #eee;
-    }
-
-    /* 폴라로이드 회전 및 배치 정렬 */
-    .p1 {
-      transform: rotate(-6deg) translateX(-200px) translateY(-20px);
-      z-index: 3;
-    }
-    .p2 {
-      transform: rotate(6deg) translateX(200px) translateY(20px);
-      z-index: 2;
-    }
-    .p3 {
-      transform: rotate(-2deg) translateY(-10px);
-      z-index: 4;
-    }
-
-    .polaroid-item:hover {
-      transform: scale(1.1) rotate(0deg) translateY(-30px);
-      z-index: 10;
-      box-shadow: 0 20px 48px rgba(0,0,0,0.15);
-    }
-
-    .polaroid-caption {
-      position: absolute;
-      bottom: 12px;
-      left: 16px;
-      right: 16px;
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 750;
-      color: var(--color-text-dark);
-    }
-
-    /* 이미지 깨짐 대비 대체 플레이트 */
-    .img-fallback-placeholder {
-      width: 100%;
-      height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, var(--color-pink-soft) 0%, var(--color-white) 100%);
-      border-radius: 6px;
-      color: var(--color-text-dark);
-      padding: 12px;
-      text-align: center;
-    }
-
-    /* 다음 페이지 유도 섹션 */
-    .next-page-cta {
-      text-align: center;
-      padding: 60px 0 100px 0;
-      background-color: var(--color-white);
-    }
-
-    .cta-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background-color: var(--color-black);
-      color: var(--color-white);
-      padding: 16px 36px;
-      border-radius: 50px;
-      font-weight: 700;
-      transition: var(--transition-smooth);
-    }
-
-    .cta-link-btn:hover {
-      background-color: var(--color-pink-deep);
-      transform: scale(1.03);
-    }
-
-    /* 푸터 스타일 */
-    footer {
-      background-color: var(--color-black);
-      color: rgba(255, 255, 255, 0.5);
-      padding: 44px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .footer-link {
-      color: rgba(255, 255, 255, 0.7);
-      font-weight: 600;
-      transition: var(--transition-smooth);
-    }
-
-    .footer-link:hover {
-      color: var(--color-pink-primary);
-    }
-
-    /* 반응형 최적화 */
-    @media (max-width: 992px) {
-      .polaroid-gallery {
-        height: auto;
-        flex-direction: column;
-        gap: 40px;
-        padding: 40px 0;
-      }
-      .polaroid-item {
-        position: relative;
-        transform: none !important;
-        width: 280px;
-      }
-      .polaroid-item:hover {
-        transform: scale(1.05) translateY(-10px);
-      }
-    }
-
-    @media (max-width: 768px) {
-      header {
-        height: 70px;
-      }
-      .logo {
-        font-size: 1.1rem;
-      }
-      .nav-links {
-        gap: 16px;
-      }
-      .nav-item {
-        font-size: 0.9rem;
-      }
+    .animate-gentle {
+      animation: gentleFloat 4s infinite ease-in-out;
     }
   </style>
 </head>
-<body>
+<body class="bg-[#F8F9FA] text-[#2B2D31] font-sans overflow-x-hidden">
 
   <!-- 상단 네비게이션 헤더 (고정) -->
-  <header>
-    <div class="container header-content">
-      <a href="index.html" class="logo">
-        <span style="color: var(--color-pink-primary);">🐾</span> 옹이 포트폴리오
+  <header class="fixed top-0 left-0 w-full h-[80px] bg-white/85 backdrop-blur-md border-b border-[#FFB5B0]/15 z-[1000] transition-all duration-300">
+    <div class="w-full max-w-[1100px] mx-auto px-6 flex justify-between items-center h-full">
+      <a href="index.html" class="flex items-center gap-2 md:gap-2.5 text-[1.1rem] md:text-[1.25rem] font-[850] text-[#1A1C1E]">
+        <span class="text-[#FF6B8B] inline-block animate-gentle">🐾</span> 옹이 포트폴리오
       </a>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-item">홈</a>
-        <a href="about.html" class="nav-item">소개</a>
-        <a href="gallery.html" class="nav-item active">갤러리</a>
-        <a href="contact.html" class="nav-item">연락처</a>
+      <nav class="flex gap-4 md:gap-[28px]">
+        <a href="index.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">홈</a>
+        <a href="about.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">소개</a>
+        <!-- '갤러리' 활성화 표시 (Active) -->
+        <a href="gallery.html" class="text-[0.9rem] md:text-[0.98rem] font-[850] text-[#FF6B8B] relative py-2 transition-all duration-300 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-100 after:w-full after:h-[3px] after:bg-[#FF6B8B] after:rounded-[2px] after:transition-all after:duration-300">갤러리</a>
+        <a href="contact.html" class="text-[0.9rem] md:text-[0.98rem] font-semibold text-[#70757F] relative py-2 transition-all duration-300 hover:text-[#1A1C1E] after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:scale-x-0 after:w-full after:h-[3px] after:bg-[#FFB5B0] after:rounded-[2px] after:transition-all after:duration-300 hover:after:scale-x-100">연락처</a>
       </nav>
     </div>
   </header>
 
   <!-- 메인 갤러리 섹션 -->
-  <main>
-    <section class="gallery-view-section">
-      <div class="container">
-        <h2 class="section-title">옹이의 실물 자랑 <span>Gallery</span></h2>
-        <p class="section-subtitle">동일 폴더에 아래의 원본 이미지들을 꼭 함께 넣어 달라옹!</p>
+  <main class="pt-[80px]">
+    <section class="py-16 md:py-24">
+      <div class="w-full max-w-[1100px] mx-auto px-6">
         
-        <!-- 폴라로이드 콜라주 -->
-        <div class="polaroid-gallery">
+        <!-- 타이틀 -->
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4.5xl font-[900] text-[#1A1C1E] tracking-tight mb-4">
+            실물 옹이의 눈부신 비주얼 <span class="relative inline-block"><span class="relative z-10 text-[#FF6B8B]">Gallery</span><span class="absolute bottom-1 left-0 w-full h-[12px] bg-[#FFF2F3] z-0"></span></span>
+          </h2>
+          <p class="text-[#70757F] text-base md:text-lg max-w-[550px] mx-auto font-medium">
+            사진 파일을 동일 폴더에 함께 보관해 주시면 이목구비가 찬란하게 뜬다옹!
+          </p>
+        </div>
+
+        <!-- 감성 폴라로이드 사진첩 격자 (반응형 정렬) -->
+        <div class="flex flex-wrap gap-10 justify-center items-center py-6">
           
-          <!-- 1. IMG_7943.jpeg -->
-          <div class="polaroid-item p1">
-            <img src="IMG_7943.jpeg" alt="볼살 쭈욱 턱 쓰담 옹이" onerror="fallbackImage(this, '🦷', 'IMG_7943.jpeg 파일 확인')">
-            <div class="polaroid-caption">볼살 쭈욱 옹이 💕</div>
+          <!-- 폴라로이드 1: IMG_7943.jpeg -->
+          <div class="bg-white p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.12)] hover:scale-[1.06] hover:-rotate-2 transition-all duration-300 cursor-pointer w-[280px]">
+            <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
+              <img src="IMG_7943.jpeg" alt="볼살 쭈욱 고양이 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '😼', 'IMG_7943.jpeg 필요')">
+            </div>
+            <p class="text-center mt-5 font-bold text-[#1A1C1E] text-base">볼살 쭈욱 늘리기 대마왕 🐾</p>
           </div>
 
-          <!-- 2. IMG_7946.jpeg -->
-          <div class="polaroid-item p3">
-            <img src="IMG_7946.jpeg" alt="이불 속에서 빼꼼 지켜보는 옹이" onerror="fallbackImage(this, '🛏️', 'IMG_7946.jpeg 파일 확인')">
-            <div class="polaroid-caption">빼꼼 지켜보고 있다옹 👀</div>
+          <!-- 폴라로이드 2: IMG_7946.jpeg -->
+          <div class="bg-white p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.12)] hover:scale-[1.06] hover:rotate-2 transition-all duration-300 cursor-pointer w-[280px]">
+            <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
+              <img src="IMG_7946.jpeg" alt="이불 속 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '🛏️', 'IMG_7946.jpeg 필요')">
+            </div>
+            <p class="text-center mt-5 font-bold text-[#1A1C1E] text-base">이불 밖은 위험하다옹 👀</p>
           </div>
 
-          <!-- 3. IMG_9967.jpeg -->
-          <div class="polaroid-item p2">
-            <img src="IMG_9967.jpeg" alt="애처롭고 똘망똘망하게 올려다보는 옹이" onerror="fallbackImage(this, '✨', 'IMG_9967.jpeg 파일 확인')">
-            <div class="polaroid-caption">간식 원츄 눈빛! 🥺</div>
+          <!-- 폴라로이드 3: IMG_9967.jpeg -->
+          <div class="bg-white p-5 pb-10 rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.12)] hover:scale-[1.06] hover:-rotate-1 transition-all duration-300 cursor-pointer w-[280px]">
+            <div class="w-full h-[240px] rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center">
+              <img src="IMG_9967.jpeg" alt="초롱초롱 올려다보는 옹이" class="w-full h-full object-cover" onerror="fallbackImage(this, '✨', 'IMG_9967.jpeg 필요')">
+            </div>
+            <p class="text-center mt-5 font-bold text-[#1A1C1E] text-base">초롱초롱 촉촉 눈망울 🥺</p>
           </div>
 
         </div>
-      </div>
-    </section>
 
-    <!-- 다음 페이지 유도 영역 -->
-    <section class="next-page-cta">
-      <div class="container">
-        <a href="contact.html" class="cta-link-btn">
-          <span>대망의 옹이 쓰다듬기 놀이터로 가기 ✨</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <!-- 다음 페이지 CTA 바 -->
+        <div class="text-center mt-16">
+          <a href="contact.html" class="inline-flex items-center gap-3 bg-[#1A1C1E] text-white font-extrabold px-8 py-4 rounded-full shadow-lg hover:bg-[#FF6B8B] hover:shadow-[#FFB5B0]/40 transition-all duration-300 text-[1.05rem]">
+            대망의 옹이 직접 만지러 가기 ✨
+          </a>
+        </div>
+
       </div>
     </section>
   </main>
 
   <!-- 푸터 -->
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="index.html" class="footer-link">홈으로</a>
-        <a href="about.html" class="footer-link">소개</a>
-        <a href="gallery.html" class="footer-link">갤러리</a>
-        <a href="contact.html" class="footer-link">연락처</a>
+  <footer class="bg-[#1A1C1E] text-white/50 py-10 border-t border-white/5 text-center text-sm">
+    <div class="w-full max-w-[1100px] mx-auto px-6">
+      <div class="flex justify-center gap-6 mb-5">
+        <a href="index.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">홈</a>
+        <a href="about.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">소개</a>
+        <a href="gallery.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">갤러리</a>
+        <a href="contact.html" class="text-white/70 hover:text-[#FFB5B0] font-semibold transition-all">연락처</a>
       </div>
       <p>&copy; 2026 옹이 포트폴리오. All rights reserved. Designed with 💖 for SSAFY Friends.</p>
     </div>
   </footer>
 
   <script>
-    // 이미지 파일 로딩 실패 대비 대체 디스플레이 함수
-    function fallbackImage(imgElement, emoji, message) {
-      imgElement.style.display = 'none';
-      const container = imgElement.parentElement;
-      
-      const fallbackDiv = document.createElement('div');
-      fallbackDiv.className = 'img-fallback-placeholder';
-      fallbackDiv.innerHTML = `
-        <div style="font-size: 2.8rem; margin-bottom: 8px;">${emoji}</div>
-        <div style="font-size: 0.8rem; font-weight: 750; color: var(--color-text-dark); line-height: 1.4;">
-          ${imgElement.getAttribute('alt')}<br>
-          <span style="font-size:0.72rem; color:var(--color-pink-deep);">${message}</span>
-        </div>
+    // 이미지 유실 시 깨짐 방지 플레이트 로더
+    function fallbackImage(img, emoji, msg) {
+      img.style.display = 'none';
+      const div = document.createElement('div');
+      div.className = "w-full h-full flex flex-col justify-center items-center bg-gradient-to-br from-[#FFF2F3] to-white p-6 text-center text-gray-500";
+      div.innerHTML = `
+        <span class="text-4xl mb-2">${emoji}</span>
+        <span class="text-xs font-bold text-[#FF6B8B]">${msg}</span>
       `;
-      container.appendChild(fallbackDiv);
+      img.parentElement.appendChild(div);
     }
   </script>
 </body>
