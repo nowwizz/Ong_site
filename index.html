@@ -7,6 +7,16 @@
   <!-- Tailwind CSS CDN 로드 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    @font-face {
+      font-family: '온글잎박다현체';
+      src: url('온글잎박다현체.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    body {
+      font-family: '온글잎박다현체', sans-serif !important;
+    }
     /* 커스텀 둥실둥실 애니메이션 */
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
